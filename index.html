@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>소현이의 건강한 변화 · 다이어트 상담 신청</title>
+<style>
+/*
+  건강한 변화 — 작업치료사 일상 건강 관리 상담 랜딩 페이지
+  색: 작업치료사 스크럽 유니폼에서 가져온 차분한 블루(#1E5F8A)와 틸(#0F766E) 포인트.
+      라이트는 깨끗한 미스트 블루-화이트(#F4F8FB / #FFFFFF), 다크는 눈이 편안한 딥 네이비(#0D1A26 / #162838).
+  구성: 히어로(핵심 3줄 + 비포·애프터) → 케어 프로그램 선택 → 지킨 세 가지 + COPM → 체크리스트·결과 한마디 → 상담 신청 → FAQ
+*/
+:root {
+  color-scheme: light dark;
+  --bg: #F4F8FB;
+  --surface: #FFFFFF;
+  --surface-2: #EAF2F8;
+  --surface-selected: #EDF5FB;
+  --ink: #122A3E;
+  --ink-soft: #2C475D;
+  --muted: #46607A;
+  --faint: #587187;
+  --border: #D8E5EF;
+  --border-soft: #E6EFF5;
+  --border-strong: #B9CDDC;
+  --brand: #1E5F8A;
+  --brand-ink: #174E73;
+  --brand-soft: #E3F0F8;
+  --brand-soft-2: #CDE4F3;
+  --brand-fill: #1E5F8A;
+  --brand-fill-hover: #174E73;
+  --brand-fill-ink: #FFFFFF;
+  --teal: #0F766E;
+  --teal-ink: #0C615B;
+  --teal-soft: #E0F2EF;
+  --pill-teal-border: #BFE0DA;
+  --pill-blue-border: #C3DDEE;
+  --teal-fill: #0F766E;
+  --teal-fill-ink: #FFFFFF;
+  --kakao-bg: #FEE500;
+  --kakao-bg-hover: #F3DA00;
+  --kakao-ink: #191919;
+  --kakao-border: #DCC400;
+  --kakao-shadow: 0 10px 22px rgba(196, 168, 0, .26);
+  --error: #B3261E;
+  --focus: #1E5F8A;
+  --input-bg: #FFFFFF;
+  --bar-bg: rgba(255, 255, 255, .88);
+  --highlight: #CFE6F4;
+  --shadow-sm: 0 1px 2px rgba(18, 42, 62, .06), 0 2px 8px rgba(18, 42, 62, .04);
+  --shadow: 0 1px 2px rgba(18, 42, 62, .05), 0 8px 24px rgba(18, 42, 62, .07);
+  --shadow-lg: 0 2px 4px rgba(18, 42, 62, .04), 0 18px 44px rgba(18, 42, 62, .10);
+  --r-lg: 24px;
+  --r-md: 18px;
+  --r-sm: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0D1A26;
+    --surface: #162838;
+    --surface-2: #1E3447;
+    --surface-selected: #17324A;
+    --ink: #E8F1F8;
+    --ink-soft: #C9DCEA;
+    --muted: #AEC4D6;
+    --faint: #93AAC0;
+    --border: #28425A;
+    --border-soft: #203649;
+    --border-strong: #3C5A75;
+    --brand: #7CC0E8;
+    --brand-ink: #9AD3F2;
+    --brand-soft: #1B3A52;
+    --brand-soft-2: #234A68;
+    --brand-fill: #7CC0E8;
+    --brand-fill-hover: #93D0F0;
+    --brand-fill-ink: #0D1A26;
+    --teal: #5FC7BC;
+    --teal-ink: #7FD9CF;
+    --teal-soft: #143B3B;
+    --pill-teal-border: #245A57;
+    --pill-blue-border: #2C5573;
+    --teal-fill: #5FC7BC;
+    --teal-fill-ink: #0D1A26;
+    --kakao-bg: #FEE500;
+    --kakao-bg-hover: #FFEC66;
+    --kakao-ink: #191919;
+    --kakao-border: #FEE500;
+    --kakao-shadow: 0 10px 22px rgba(0, 0, 0, .35);
+    --error: #FFB4A8;
+    --focus: #9AD3F2;
+    --input-bg: #102230;
+    --bar-bg: rgba(13, 26, 38, .88);
+    --highlight: rgba(124, 192, 232, .24);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+    --shadow-lg: 0 18px 44px rgba(0, 0, 0, .45);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html {
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 520px at 86% -120px, var(--brand-soft) 0%, transparent 62%),
+    radial-gradient(900px 460px at -10% 12%, var(--teal-soft) 0%, transparent 56%),
+    var(--bg);
+  background-attachment: scroll;
+  color: var(--ink);
+  font-family: Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: hidden;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, legend { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+fieldset { border: 0; padding: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+button {
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+}
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(20px, env(safe-area-inset-left, 0px));
+  padding-right: max(20px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- 상단 바 ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--bar-bg);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 60px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 11px;
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  display: grid;
+  place-items: center;
+}
+.brand-mark .icon { width: 20px; height: 20px; }
+.brand-text { display: grid; line-height: 1.2; min-width: 0; }
+.brand-name { font-size: 15.5px; font-weight: 800; letter-spacing: -.01em; }
+.brand-sub { font-size: 11px; color: var(--muted); font-weight: 600; }
+.top-cta {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  transition: transform .12s ease, background-color .16s ease;
+}
+.top-cta:active { transform: scale(.97); }
+
+/* ---------- 공통 ---------- */
+.section { margin-top: 52px; scroll-margin-top: 76px; }
+.section.narrow { max-width: 860px; margin-left: auto; margin-right: auto; }
+.section-head { display: grid; gap: 8px; margin-bottom: 20px; }
+.section-head.center { text-align: center; justify-items: center; }
+.section-head.center .section-desc { margin-left: auto; margin-right: auto; }
+h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.section-desc {
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.7;
+}
+.btn-primary, .btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 15px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  transition: transform .12s ease, background-color .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.btn-primary {
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  box-shadow: 0 10px 22px rgba(30, 95, 138, .24);
+}
+.btn-primary .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+.btn-ghost {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1.5px solid var(--border-strong);
+}
+.btn-primary:active, .btn-ghost:active { transform: scale(.98); }
+.btn-sm { min-height: 44px; padding: 0 16px; font-size: 13.5px; border-radius: 13px; width: 100%; }
+
+/* ---------- 히어로 ---------- */
+.hero { padding: 28px 0 0; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; align-items: center; }
+.hero-copy { min-width: 0; display: grid; gap: 16px; justify-items: start; }
+.badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  border: 1px solid transparent;
+}
+.pill-teal { background: var(--teal-soft); color: var(--teal-ink); border-color: var(--pill-teal-border); }
+.pill-blue { background: var(--brand-soft); color: var(--brand-ink); border-color: var(--pill-blue-border); }
+h1 {
+  font-size: clamp(31px, 6.2vw, 50px);
+  line-height: 1.22;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  color: var(--ink);
+}
+.hl {
+  background: linear-gradient(transparent 62%, var(--highlight) 62%);
+  padding: 0 2px;
+  border-radius: 4px;
+  color: var(--brand-ink);
+}
+.hero-lead { color: var(--muted); font-size: 15.5px; line-height: 1.72; max-width: 540px; }
+.hero-points { display: grid; gap: 10px; max-width: 560px; }
+.hero-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.hero-points .check-ic { width: 18px; height: 18px; margin-top: 2px; color: var(--teal); stroke-width: 2.6; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 10px; width: 100%; }
+.hero-cta .btn-primary, .hero-cta .btn-ghost { flex: 1 1 auto; }
+.hero-note { font-size: 12.5px; color: var(--faint); }
+
+/* 비포·애프터 비교 카드 */
+.compare-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px;
+  box-shadow: var(--shadow-lg);
+}
+.compare-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px 10px;
+}
+.compare-label { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: .01em; }
+.compare-delta {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--teal-fill);
+  color: var(--teal-fill-ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+.compare-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.photo-frame {
+  position: relative;
+  display: block;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  min-width: 0;
+}
+.photo-img { display: block; width: 100%; height: auto; }
+.photo-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 1;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .92);
+  color: #122A3E;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  line-height: 1.4;
+}
+.compare-cap {
+  margin-top: 10px;
+  padding: 0 4px 2px;
+  text-align: center;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- 진행 프로그램 ---------- */
+.program-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.program-card {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow);
+  transition: transform .12s ease, border-color .16s ease, box-shadow .16s ease, background-color .16s ease;
+}
+.program-card:active { transform: scale(.992); }
+.program-card[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--surface-selected);
+  box-shadow: 0 0 0 2px var(--brand-soft-2), var(--shadow);
+}
+.select-mark {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.select-mark .icon { width: 15px; height: 15px; stroke-width: 2.8; }
+.program-card[aria-pressed="true"] .select-mark {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+.program-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-right: 34px; }
+.program-days {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.days-3 { background: var(--brand-soft); color: var(--brand-ink); }
+.days-10 { background: var(--teal-soft); color: var(--teal-ink); }
+.program-kind { font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.program-name {
+  display: block;
+  margin-top: 12px;
+  font-size: 19.5px;
+  font-weight: 800;
+  letter-spacing: -.02em;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.program-tagline { display: block; margin-top: 4px; font-size: 14px; font-weight: 700; color: var(--brand-ink); line-height: 1.5; }
+.program-desc { display: block; margin-top: 8px; font-size: 14px; line-height: 1.68; color: var(--muted); }
+.program-list { display: grid; gap: 7px; margin-top: 14px; }
+.program-list-item { display: flex; align-items: flex-start; gap: 7px; font-size: 13.5px; line-height: 1.5; color: var(--ink-soft); }
+.program-list-item .icon { width: 15px; height: 15px; margin-top: 3px; color: var(--teal); stroke-width: 2.6; }
+.program-foot {
+  display: block;
+  margin-top: 15px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-soft);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--faint);
+}
+.program-status {
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---------- 세 가지 원칙 + COPM ---------- */
+.principles-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.principle-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.principle-ic { width: 26px; height: 26px; color: var(--teal); stroke-width: 1.9; }
+.principle-card h3 { font-size: 17px; font-weight: 800; letter-spacing: -.015em; line-height: 1.4; }
+.principle-card p { font-size: 14px; line-height: 1.65; color: var(--muted); }
+.copm-card {
+  margin-top: 14px;
+  display: grid;
+  gap: 18px;
+  background: linear-gradient(135deg, var(--teal-soft), transparent 58%), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.copm-copy { min-width: 0; display: grid; gap: 8px; align-content: start; }
+.copm-kicker {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--teal-ink);
+  letter-spacing: -.01em;
+}
+.copm-copy h3 { font-size: clamp(19px, 3vw, 23px); font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+.copm-copy p { font-size: 14px; line-height: 1.72; color: var(--muted); }
+.copm-domains { display: grid; gap: 8px; min-width: 0; }
+.copm-domain {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 11px 14px;
+}
+.copm-domain h4 { font-size: 13.5px; font-weight: 800; color: var(--brand-ink); }
+.copm-domain p { margin-top: 2px; font-size: 12.8px; line-height: 1.55; color: var(--muted); }
+
+/* ---------- 체크리스트 + 자가진단 ---------- */
+.check-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.check-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 18px;
+  box-shadow: var(--shadow);
+}
+.check-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+.check-count-wrap { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.check-count-wrap span { font-size: 13.5px; font-weight: 600; color: var(--muted); }
+.check-count-wrap strong { font-size: 19px; font-weight: 800; color: var(--brand-ink); letter-spacing: -.01em; }
+.check-tip { font-size: 12.5px; color: var(--faint); }
+.progress { height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; margin-bottom: 14px; }
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--teal));
+  transition: width .25s ease;
+}
+.check-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  transition: transform .12s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+}
+.check-item:active { transform: scale(.992); }
+.check-item[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.check-mark {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: transparent;
+  display: grid;
+  place-items: center;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.check-mark .icon { width: 14px; height: 14px; stroke-width: 3; }
+.check-item[aria-pressed="true"] .check-mark {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+.check-text { display: grid; gap: 1px; min-width: 0; }
+.check-tag { font-size: 12px; font-weight: 800; color: var(--teal-ink); line-height: 1.45; }
+.check-desc { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+
+.diag-card {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 10px;
+}
+.diag-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.diag-title { font-size: 16.5px; font-weight: 800; letter-spacing: -.01em; }
+.diag-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.4;
+  background: var(--surface-2);
+  color: var(--muted);
+  transition: background-color .18s ease, color .18s ease;
+}
+.diag-card.level-1 .diag-badge { background: var(--teal-soft); color: var(--teal-ink); }
+.diag-card.level-2 .diag-badge { background: var(--brand-soft); color: var(--brand-ink); }
+.diag-card.level-3 .diag-badge { background: var(--brand-fill); color: var(--brand-fill-ink); }
+.diag-result-title { font-size: 16.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.015em; color: var(--ink); }
+.diag-result-text { font-size: 14px; line-height: 1.68; color: var(--muted); }
+.diag-focus {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  font-size: 12.8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.diag-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.diag-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.diag-card .btn-ghost { margin-top: 2px; }
+.diag-note { font-size: 12px; line-height: 1.6; color: var(--faint); }
+
+/* ---------- 상담 신청 ---------- */
+.apply-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 26px;
+  padding: clamp(18px, 4.5vw, 32px);
+  box-shadow: var(--shadow-lg);
+}
+#applyForm { display: grid; gap: 20px; }
+.field { display: grid; gap: 7px; min-width: 0; }
+.field legend, .field > label {
+  display: block;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.legend-hint { font-size: 12.5px; font-weight: 500; color: var(--muted); }
+.option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.option-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 9px 12px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13.8px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  transition: transform .12s ease, border-color .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.option-btn:active { transform: scale(.985); }
+.option-btn[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 800;
+  box-shadow: 0 0 0 1px var(--brand);
+}
+.form-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+.field-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.field input[type="text"] {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 15.5px;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+.field input[type="text"]::placeholder { color: var(--faint); opacity: 1; }
+.field input[type="text"]:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.field input[type="text"][aria-invalid="true"] { border-color: var(--error); }
+.err { font-size: 12.5px; font-weight: 700; color: var(--error); line-height: 1.45; }
+.score-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.score-btn {
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  transition: transform .12s ease, border-color .16s ease, background-color .16s ease, color .16s ease;
+}
+.score-btn:active { transform: scale(.97); }
+.score-btn[aria-pressed="true"] {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+.score-note { font-size: 12.8px; line-height: 1.5; color: var(--muted); }
+.form-check-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 54px;
+  padding: 0 20px;
+  border-radius: 16px;
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  box-shadow: 0 10px 22px rgba(30, 95, 138, .22);
+  transition: transform .12s ease, background-color .16s ease;
+}
+.submit-btn:active { transform: scale(.99); }
+.submit-btn .icon { stroke-width: 2.4; }
+.kakao-direct { display: grid; gap: 8px; margin-top: -6px; }
+.kakao-direct-note { font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
+.kakao-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1.5px solid var(--kakao-border);
+  background: var(--kakao-bg);
+  color: var(--kakao-ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: var(--kakao-shadow);
+  transition: transform .12s ease, background-color .16s ease, border-color .16s ease;
+}
+.kakao-btn:active { transform: scale(.98); }
+
+.done { display: grid; justify-items: center; gap: 10px; text-align: center; padding: 4px 0 2px; }
+.done-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--teal-ink);
+  display: grid;
+  place-items: center;
+}
+.done-icon .icon { width: 26px; height: 26px; stroke-width: 2.6; }
+.done h3 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; outline: none; }
+.done-sub { max-width: 480px; font-size: 14px; line-height: 1.65; color: var(--muted); }
+.done-summary {
+  width: 100%;
+  max-width: 540px;
+  margin: 6px 0 2px;
+  padding: 2px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  text-align: left;
+}
+.done-summary > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.done-summary > div:last-child { border-bottom: 0; }
+.done-summary dt { flex: none; font-size: 12.5px; font-weight: 600; color: var(--muted); padding-top: 1px; }
+.done-summary dd { min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--ink); text-align: right; }
+.done-actions { display: grid; gap: 8px; width: 100%; max-width: 540px; margin-top: 4px; }
+.copy-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 16px;
+  border: 1.5px solid var(--brand);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  transition: transform .12s ease, background-color .16s ease, border-color .16s ease;
+}
+.copy-btn:active { transform: scale(.98); }
+.copy-btn .icon { width: 17px; height: 17px; stroke-width: 2.4; }
+.copy-status { font-size: 13px; font-weight: 700; line-height: 1.5; color: var(--teal-ink); }
+.copy-status.is-error { color: var(--error); }
+.copy-fallback {
+  width: 100%;
+  max-width: 540px;
+  min-height: 156px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+  resize: vertical;
+}
+.done-draft { font-size: 12.5px; color: var(--faint); line-height: 1.5; }
+.again-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 20px;
+  margin-top: 2px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14.5px;
+  font-weight: 700;
+  transition: transform .12s ease, border-color .16s ease;
+}
+.again-btn:active { transform: scale(.98); }
+.again-btn .icon { width: 16px; height: 16px; }
+
+/* ---------- FAQ ---------- */
+.faq-list { display: grid; gap: 10px; }
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+.faq-item h3 { font: inherit; margin: 0; }
+.faq-q {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 54px;
+  padding: 13px 17px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  transition: background-color .16s ease;
+}
+.faq-q:active { background: var(--surface-2); }
+.faq-q-text { min-width: 0; }
+.q-mark { color: var(--brand-ink); font-weight: 800; margin-right: 3px; }
+.faq-icon { width: 18px; height: 18px; color: var(--muted); transition: transform .2s ease; }
+.faq-q[aria-expanded="true"] .faq-icon { transform: rotate(180deg); }
+.faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
+.faq-a-in { overflow: hidden; }
+.faq-a p { padding: 0 17px 16px; font-size: 14px; line-height: 1.72; color: var(--muted); }
+.faq-item.open .faq-a { grid-template-rows: 1fr; }
+
+/* ---------- 하단 ---------- */
+.foot {
+  margin-top: 52px;
+  padding-top: 4px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  justify-items: center;
+  gap: 9px;
+  text-align: center;
+}
+.foot-brand { font-size: 13px; font-weight: 800; color: var(--ink-soft); letter-spacing: -.01em; }
+.foot-note { font-size: 12.5px; color: var(--faint); line-height: 1.55; }
+.ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow-sm);
+  transition: transform .12s ease, border-color .16s ease;
+}
+.ask:active { transform: scale(.97); }
+.ask .icon { width: 15px; height: 15px; }
+
+/* ---------- 넓은 화면 ---------- */
+@media (min-width: 560px) {
+  .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 820px) {
+  .hero { padding-top: 48px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.06fr) minmax(0, .94fr); gap: 40px; }
+  .section { margin-top: 72px; }
+  .section-head { margin-bottom: 24px; }
+  .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .principles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .copm-card { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 24px; padding: 26px; align-items: center; }
+  .check-layout { grid-template-columns: minmax(0, 1.22fr) minmax(0, .78fr); gap: 16px; }
+  .diag-card { position: sticky; top: 78px; }
+  .score-grid { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+  .foot { margin-top: 68px; }
+}
+@media (max-width: 400px) {
+  .brand-sub { display: none; }
+  .hero-cta .btn-primary, .hero-cta .btn-ghost { flex-basis: 100%; }
+}
+@media (hover: hover) {
+  .top-cta:hover, .btn-primary:hover, .submit-btn:hover { background: var(--brand-fill-hover); }
+  .btn-ghost:hover, .option-btn:hover, .check-item:hover, .score-btn:hover, .again-btn:hover { border-color: var(--brand); }
+  .kakao-btn:hover { background: var(--kakao-bg-hover); }
+  .copy-btn:hover { background: var(--brand-soft-2); }
+  .program-card:hover { border-color: var(--border-strong); }
+  .program-card[aria-pressed="true"]:hover { border-color: var(--brand); }
+  .faq-q:hover { background: var(--surface-2); }
+  .ask:hover { border-color: var(--brand); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"></path></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"></path><path d="M5 19c3-4 6-7 10-9"></path></symbol>
+  <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3 12h18a9 9 0 0 1-18 0Z"></path><path d="M9 8c0-2 1.5-2 1.5-4"></path><path d="M14 8c0-2 1.5-2 1.5-4"></path></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-8"></path><path d="M12 13c0-4 3-6 8-6 0 4-3 6-8 6Z"></path><path d="M12 15c0-3-2-5-7-5 0 3 2 5 7 5Z"></path></symbol>
+  <symbol id="i-move" viewBox="0 0 24 24"><path d="M6.5 8v8"></path><path d="M3.5 10v4"></path><path d="M17.5 8v8"></path><path d="M20.5 10v4"></path><path d="M6.5 12h11"></path></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"><svg class="icon"><use href="#i-leaf"></use></svg></span>
+      <span class="brand-text">
+        <span class="brand-name">소현이의 건강한 변화</span>
+        <span class="brand-sub">작업치료사의 건강 루틴</span>
+      </span>
+    </div>
+    <button type="button" class="top-cta" data-scroll="apply">상담 신청</button>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <!-- 1) 히어로 -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="badges">
+            <span class="pill pill-teal">🌿 제가 -10kg 뺀 이야기</span>
+            <span class="pill pill-blue">작업치료사 소현의 루틴</span>
+          </div>
+          <h1 id="hero-title">굶지 않고 하루만 바꿨는데, <span class="hl">-10kg</span></h1>
+          <p class="hero-lead">작업치료사로 일하며 내 하루에 맞게 식사와 움직임만 조금 바꿨어요.</p>
+          <ul class="hero-points">
+            <li><svg class="icon check-ic" aria-hidden="true"><use href="#i-check"></use></svg><span>점심은 일반식, 아침·저녁만 가볍게</span></li>
+            <li><svg class="icon check-ic" aria-hidden="true"><use href="#i-check"></use></svg><span>내 몸 상태에 맞춘 개인별 영양</span></li>
+            <li><svg class="icon check-ic" aria-hidden="true"><use href="#i-check"></use></svg><span>감량은 물론 건강한 증량·근육까지</span></li>
+          </ul>
+          <div class="hero-cta">
+            <button type="button" class="btn-primary" data-scroll="apply">무료 상담 신청하기 <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg></button>
+            <button type="button" class="btn-ghost" data-scroll="check">내 몸 상태 체크하기</button>
+          </div>
+          <p class="hero-note">상담은 무료예요. 편하게 물어보셔도 돼요.</p>
+        </div>
+
+        <figure class="compare-card">
+          <div class="compare-head">
+            <span class="compare-label">전 · 후</span>
+            <span class="compare-delta">-10kg</span>
+          </div>
+          <div class="compare-grid">
+            <div class="photo-frame">
+              <img class="photo-img" src="before.jpg" alt="다이어트 전 사진" width="972" height="2048">
+              <span class="photo-tag">전</span>
+            </div>
+            <div class="photo-frame">
+              <img class="photo-img" src="after.jpg" alt="다이어트 후 사진" width="972" height="2048">
+              <span class="photo-tag">후</span>
+            </div>
+          </div>
+          <figcaption class="compare-cap">제가 직접 겪은 -10kg 변화예요.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 2) 진행 프로그램 선택 -->
+    <section class="section" id="program" aria-labelledby="program-title">
+      <div class="section-head">
+        <h2 id="program-title">어떤 케어로 시작해 볼까요?</h2>
+        <p class="section-desc">가볍게 시작하려면 3일, 습관까지 잡으려면 10일이에요.</p>
+      </div>
+      <div class="program-grid">
+        <button type="button" class="program-card" data-program="care3" aria-pressed="false">
+          <span class="select-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <span class="program-meta">
+            <span class="program-days days-3">허벌라이프 · 3일</span>
+            <span class="program-kind">스타트 케어</span>
+          </span>
+          <span class="program-name">허벌라이프 3일 케어 프로그램</span>
+          <span class="program-tagline">부담 없이 내 몸 반응부터 느껴보는 시작</span>
+          <span class="program-desc">점심은 일반식 그대로, 아침·저녁만 가볍게 바꿔요.</span>
+          <span class="program-list">
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>아침·저녁 맞춤 영양</span></span>
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>점심 일반식 가이드</span></span>
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>3일 작은 루틴 체크</span></span>
+          </span>
+          <span class="program-foot">가볍게 시작해 보세요 · 자세한 건 상담에서</span>
+        </button>
+
+        <button type="button" class="program-card" data-program="care10" aria-pressed="false">
+          <span class="select-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+          <span class="program-meta">
+            <span class="program-days days-10">허벌라이프 · 10일</span>
+            <span class="program-kind">집중 케어</span>
+          </span>
+          <span class="program-name">허벌라이프 10일 케어 프로그램</span>
+          <span class="program-tagline">영양과 루틴을 같이 잡는 집중 기간</span>
+          <span class="program-desc">아침·저녁 영양과 제 루틴(COPM)을 같이 맞춰요.</span>
+          <span class="program-list">
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>1:1 컨디션·식습관 체크</span></span>
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>작업치료사 루틴(COPM) 설계</span></span>
+            <span class="program-list-item"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg><span>외식·야근 대처, 유지 루틴</span></span>
+          </span>
+          <span class="program-foot">3일은 맛보기, 10일은 습관 만들기</span>
+        </button>
+      </div>
+      <p class="program-status" id="programStatus" aria-live="polite">위 카드나 아래 신청서에서 골라보세요.</p>
+    </section>
+
+    <!-- 3) 제가 -10kg을 빼면서 지킨 세 가지 + COPM -->
+    <section class="section" id="principles" aria-labelledby="principles-title">
+      <div class="section-head">
+        <h2 id="principles-title">제가 -10kg을 빼면서 지킨 세 가지</h2>
+        <p class="section-desc">딱 세 가지만 지켰어요.</p>
+      </div>
+      <div class="principles-grid">
+        <article class="principle-card">
+          <svg class="icon principle-ic" aria-hidden="true"><use href="#i-bowl"></use></svg>
+          <h3>점심은 일반식 그대로</h3>
+          <p>아침·저녁만 가볍게 조절하면 돼요. 점심은 피할 음식만 거르고 편하게 드세요.</p>
+        </article>
+        <article class="principle-card">
+          <svg class="icon principle-ic" aria-hidden="true"><use href="#i-sprout"></use></svg>
+          <h3>사람마다 맞는 영양이 달라요</h3>
+          <p>생활 패턴도, 부족한 영양도 다르니까 내 몸에 맞춰 드려요.</p>
+        </article>
+        <article class="principle-card">
+          <svg class="icon principle-ic" aria-hidden="true"><use href="#i-move"></use></svg>
+          <h3>빼는 것만 답은 아니에요</h3>
+          <p>감량은 물론, 건강한 증량과 근육 키우기도 가능해요.</p>
+        </article>
+      </div>
+
+      <aside class="copm-card" aria-labelledby="copm-title">
+        <div class="copm-copy">
+          <span class="copm-kicker">작업치료사의 시선 · COPM</span>
+          <h3 id="copm-title">식단표를 외우는 대신, 내 하루에 맞게 바꿨어요</h3>
+          <p>COPM(캐나다 작업수행측정)은 작업치료 도구예요. 자기관리·일·여가에서 내 하루에 맞는 루틴을 같이 맞춰요.</p>
+        </div>
+        <div class="copm-domains">
+          <div class="copm-domain">
+            <h4>자기관리</h4>
+            <p>아침·저녁 단백질 쉐이크, 점심은 일반식. 밤엔 양치로 가짜 배고픔 달래기.</p>
+          </div>
+          <div class="copm-domain">
+            <h4>일·생산성</h4>
+            <p>병원 점심시간 식사 후 ‘천국의 계단’ 10분. 오후 식곤증 싹 날리기.</p>
+          </div>
+          <div class="copm-domain">
+            <h4>여가</h4>
+            <p>주말엔 가벼운 슬로우러닝으로 몸의 활력 채우기.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- 4) 내 몸 상태 체크리스트 + 자가진단 -->
+    <section class="section" id="check" aria-labelledby="check-title" tabindex="-1">
+      <div class="section-head">
+        <h2 id="check-title">요즘 내 몸, 이런 신호 보내고 있나요?</h2>
+        <p class="section-desc">내 얘기 같은 항목을 눌러주세요. 지금 챙길 걸 바로 알려드려요.</p>
+      </div>
+      <div class="check-layout">
+        <div class="check-card">
+          <div class="check-top">
+            <div class="check-count-wrap">
+              <span>체크한 항목</span>
+              <strong id="checkCount">0 / 10개</strong>
+            </div>
+            <span class="check-tip">여러 개 골라도 돼요</span>
+          </div>
+          <div class="progress" role="presentation"><div class="progress-fill" id="checkProgress"></div></div>
+          <div class="check-list">
+            <button type="button" class="check-item" data-check="fatigue" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">늘 피곤</span><span class="check-desc">자고 일어나도 늘 피곤해요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="skin" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">피부 트러블</span><span class="check-desc">피부 트러블이 신경 쓰여요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="swelling" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">자주 붓기</span><span class="check-desc">몸이 자주 붓고 무거워요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="gut" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">더부룩함</span><span class="check-desc">속이 자주 더부룩해요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="sleep" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">숙면 어려움</span><span class="check-desc">깊은 잠을 못 자요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="neck" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">목·어깨 뭉침</span><span class="check-desc">목·어깨가 자주 뭉쳐요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="brain" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">오후 식곤증</span><span class="check-desc">오후만 되면 식곤증이 심해요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="breath" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">요요 경험</span><span class="check-desc">요요를 겪은 적이 있어요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="craving" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">야식 생각</span><span class="check-desc">밤마다 야식 생각이 나요</span></span>
+            </button>
+            <button type="button" class="check-item" data-check="energy" aria-pressed="false">
+              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+              <span class="check-text"><span class="check-tag">맞춤 루틴</span><span class="check-desc">내 일상에 맞는 루틴을 찾고 싶어요</span></span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="diag-card level-0" id="diagCard" aria-live="polite">
+          <div class="diag-head">
+            <h3 class="diag-title">🩺 체크 결과 한마디</h3>
+            <span class="diag-badge" id="diagBadge">아직 체크 전</span>
+          </div>
+          <p class="diag-result-title" id="diagTitle">아직 체크한 항목이 없어요.</p>
+          <p class="diag-result-text" id="diagText">내 얘기 같은 항목을 눌러주세요.</p>
+          <p class="diag-focus" id="diagFocus" hidden></p>
+          <div class="diag-tags" id="diagTags" hidden></div>
+          <button type="button" class="btn-ghost btn-sm" id="diagApplyBtn" data-scroll="apply">이 결과로 상담 신청하기</button>
+          <p class="diag-note">병원 진단이 아닌 가벼운 자기 점검이에요.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5) 상담 신청 폼 -->
+    <section class="section narrow" id="apply" aria-labelledby="apply-title" tabindex="-1">
+      <div class="section-head center">
+        <h2 id="apply-title">1:1 무료 상담 신청</h2>
+        <p class="section-desc">이름과 연락처만 남겨주세요. (아직 초안이라 실제 전송은 안 돼요.)</p>
+      </div>
+      <div class="apply-card">
+        <form id="applyForm" novalidate>
+          <fieldset class="field">
+            <legend>진행 프로그램</legend>
+            <div class="option-grid program-options">
+              <button type="button" class="option-btn program-option" data-program-option="care3" aria-pressed="false"><span class="op-label">허벌라이프 3일 케어</span></button>
+              <button type="button" class="option-btn program-option" data-program-option="care10" aria-pressed="false"><span class="op-label">허벌라이프 10일 케어</span></button>
+              <button type="button" class="option-btn program-option" data-program-option="undecided" aria-pressed="false"><span class="op-label">상담 후 결정</span></button>
+            </div>
+            <p class="form-note" id="formProgramNote" aria-live="polite">위에서 고르면 여기에 표시돼요.</p>
+          </fieldset>
+
+          <fieldset class="field">
+            <legend>원하는 방향</legend>
+            <div class="option-grid goal-grid">
+              <button type="button" class="option-btn goal-chip" data-goal="loss" aria-pressed="false"><span class="op-label">체중 감량</span></button>
+              <button type="button" class="option-btn goal-chip" data-goal="gain" aria-pressed="false"><span class="op-label">건강한 증량</span></button>
+              <button type="button" class="option-btn goal-chip" data-goal="muscle" aria-pressed="false"><span class="op-label">근육 키우기</span></button>
+              <button type="button" class="option-btn goal-chip" data-goal="recovery" aria-pressed="false"><span class="op-label">컨디션·루틴 회복</span></button>
+            </div>
+          </fieldset>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="name">이름 (닉네임 가능)</label>
+              <input id="name" name="name" type="text" autocomplete="nickname" maxlength="30" placeholder="어떻게 불러드릴까요?" aria-describedby="nameErr">
+              <p class="err" id="nameErr" hidden>불러드릴 이름을 적어주세요.</p>
+            </div>
+            <div class="field">
+              <label for="contact">연락처 (카톡 ID 또는 휴대폰)</label>
+              <input id="contact" name="contact" type="text" inputmode="text" autocomplete="tel" maxlength="60" placeholder="카톡 ID 또는 010-0000-0000" aria-describedby="contactErr">
+              <p class="err" id="contactErr" hidden>연락드릴 곳을 적어주세요.</p>
+            </div>
+          </div>
+
+          <fieldset class="field">
+            <legend>지금 내 컨디션 만족도 <span class="legend-hint">· 1점 아쉬움 ~ 10점 아주 좋음</span></legend>
+            <div class="score-grid" role="group" aria-label="컨디션 만족도 1점에서 10점">
+              <button type="button" class="score-btn" data-score="1" aria-pressed="false">1</button>
+              <button type="button" class="score-btn" data-score="2" aria-pressed="false">2</button>
+              <button type="button" class="score-btn" data-score="3" aria-pressed="false">3</button>
+              <button type="button" class="score-btn" data-score="4" aria-pressed="false">4</button>
+              <button type="button" class="score-btn" data-score="5" aria-pressed="false">5</button>
+              <button type="button" class="score-btn" data-score="6" aria-pressed="false">6</button>
+              <button type="button" class="score-btn" data-score="7" aria-pressed="false">7</button>
+              <button type="button" class="score-btn" data-score="8" aria-pressed="false">8</button>
+              <button type="button" class="score-btn" data-score="9" aria-pressed="false">9</button>
+              <button type="button" class="score-btn" data-score="10" aria-pressed="false">10</button>
+            </div>
+            <p class="score-note" id="scoreNote" aria-live="polite">지금 느낌과 가까운 숫자를 눌러주세요.</p>
+          </fieldset>
+
+          <p class="form-check-note" id="formCheckNote">체크한 항목은 신청서에 함께 담겨요.</p>
+
+          <button type="submit" class="submit-btn">
+            <span>상담 신청 남기기</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </button>
+
+          <div class="kakao-direct">
+            <p class="kakao-direct-note">신청서 없이 카톡으로 바로 물어보셔도 돼요.</p>
+            <a class="kakao-btn" href="https://open.kakao.com/o/sjE0A11i" target="_blank" rel="noopener noreferrer">💬 카카오톡으로 바로 상담하기</a>
+          </div>
+        </form>
+
+        <div class="done" id="donePanel" hidden>
+          <div class="done-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
+          <h3 id="doneTitle" tabindex="-1">신청서 잘 정리했어요!</h3>
+          <p class="done-sub">영업일 기준 2~3일 안에 남겨주신 곳으로 연락드려요.</p>
+          <dl class="done-summary">
+            <div><dt>이름</dt><dd id="sumName">—</dd></div>
+            <div><dt>연락처</dt><dd id="sumContact">—</dd></div>
+            <div><dt>고르신 프로그램</dt><dd id="sumProgram">—</dd></div>
+            <div><dt>원하는 방향</dt><dd id="sumGoal">—</dd></div>
+            <div><dt>체크한 항목</dt><dd id="sumChecks">—</dd></div>
+            <div><dt>지금 컨디션</dt><dd id="sumScore">—</dd></div>
+          </dl>
+          <div class="done-actions">
+            <button type="button" class="copy-btn" id="copyBtn">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>
+              <span>신청 내용 복사</span>
+            </button>
+            <a class="kakao-btn" href="https://open.kakao.com/o/sjE0A11i" target="_blank" rel="noopener noreferrer">💬 카카오톡 오픈채팅 열기</a>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite" hidden></p>
+          <textarea class="copy-fallback" id="copyFallback" readonly hidden aria-label="복사할 신청 내용"></textarea>
+          <p class="done-draft">지금은 초안이라 자동으로 전송되지는 않아요. 복사한 내용을 오픈채팅에 붙여넣어 보내주세요.</p>
+          <button type="button" class="again-btn" id="againBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
+            <span>다시 작성하기</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6) 자주 묻는 질문 -->
+    <section class="section narrow" id="faq" aria-labelledby="faq-title">
+      <div class="section-head center">
+        <h2 id="faq-title">많이 물어보시는 것들</h2>
+        <p class="section-desc">궁금한 것만 눌러서 보세요.</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q1" aria-expanded="false" aria-controls="faq1">
+            <span class="faq-q-text"><span class="q-mark" aria-hidden="true">Q.</span> 점심엔 진짜 일반식 먹어도 되나요?</span>
+            <svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button></h3>
+          <div class="faq-a" id="faq1" role="region" aria-labelledby="faq-q1" aria-hidden="true">
+            <div class="faq-a-in"><p>네, 점심은 편하게 일반식 드셔도 돼요. 아침·저녁만 가볍게 조절하면 충분해요.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q2" aria-expanded="false" aria-controls="faq2">
+            <span class="faq-q-text"><span class="q-mark" aria-hidden="true">Q.</span> 마른 편인데 증량이나 근육 키우기도 되나요?</span>
+            <svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button></h3>
+          <div class="faq-a" id="faq2" role="region" aria-labelledby="faq-q2" aria-hidden="true">
+            <div class="faq-a-in"><p>그럼요. 건강한 증량과 근육 키우기도 가능해요. 내 몸 상태에 맞춰 방향을 잡아드려요.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q3" aria-expanded="false" aria-controls="faq3">
+            <span class="faq-q-text"><span class="q-mark" aria-hidden="true">Q.</span> 다른 다이어트랑 뭐가 다른가요?</span>
+            <svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button></h3>
+          <div class="faq-a" id="faq3" role="region" aria-labelledby="faq-q3" aria-hidden="true">
+            <div class="faq-a-in"><p>굶지 않고 하루 루틴부터 바꿔요. 작업치료 도구 COPM으로 자기관리·일·여가를 내 삶에 맞게 조정해요.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <h3><button type="button" class="faq-q" id="faq-q4" aria-expanded="false" aria-controls="faq4">
+            <span class="faq-q-text"><span class="q-mark" aria-hidden="true">Q.</span> 상담 신청하면 그다음엔 어떻게 돼요?</span>
+            <svg class="icon faq-icon" aria-hidden="true"><use href="#i-chevron"></use></svg>
+          </button></h3>
+          <div class="faq-a" id="faq4" role="region" aria-labelledby="faq-q4" aria-hidden="true">
+            <div class="faq-a-in"><p>신청서를 남기시거나 카카오톡으로 바로 말씀 주시면 확인 후 1:1로 안내해 드려요. 10분 정도 이야기하고 3일·10일 중 맞는 케어를 같이 정해요.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="wrap foot">
+  <p class="foot-brand">소현이의 건강한 변화 · 작업치료사의 건강 루틴</p>
+  <p class="foot-note">초안 단계예요 · 계속 다듬고 있어요.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* localStorage 키 — 한 가지씩 따로 저장한다 */
+  var PREFIX = 'dietLanding.';
+  var K = {
+    name: PREFIX + 'name',
+    contact: PREFIX + 'contact',
+    satisfaction: PREFIX + 'satisfaction',
+    goal: PREFIX + 'goal',
+    program: PREFIX + 'program',
+    submittedAt: PREFIX + 'submittedAt',
+    application: PREFIX + 'application',
+    check: function (id) { return PREFIX + 'check.' + id; }
+  };
+
+  function read(key) {
+    try { return window.localStorage.getItem(key); } catch (e) { return null; }
+  }
+  function store(key, value) {
+    try { window.localStorage.setItem(key, value); return true; } catch (e) { return false; }
+  }
+  function drop(key) {
+    try { window.localStorage.removeItem(key); } catch (e) {}
+  }
+
+  var PROGRAMS = {
+    care3: { label: '허벌라이프 3일 케어 프로그램' },
+    care10: { label: '허벌라이프 10일 케어 프로그램' },
+    undecided: { label: '상담 후 결정' }
+  };
+  var GOALS = {
+    loss: '체중 감량',
+    gain: '건강한 증량',
+    muscle: '근육 키우기',
+    recovery: '컨디션·루틴 회복'
+  };
+  var CHECK_META = {
+    fatigue: { tag: '늘 피곤', group: 'energy' },
+    skin: { tag: '피부 트러블', group: 'skin' },
+    swelling: { tag: '자주 붓기', group: 'skin' },
+    gut: { tag: '더부룩함', group: 'meal' },
+    sleep: { tag: '숙면 어려움', group: 'sleep' },
+    neck: { tag: '목·어깨 뭉침', group: 'body' },
+    brain: { tag: '오후 식곤증', group: 'sleep' },
+    breath: { tag: '요요 경험', group: 'meal' },
+    craving: { tag: '야식 생각', group: 'meal' },
+    energy: { tag: '맞춤 루틴', group: 'energy' }
+  };
+  var GROUPS = {
+    energy: { label: '기운·회복', tip: '아침·저녁 영양 챙기고, 잠자는 시간을 30분 앞당겨 보세요.' },
+    meal: { label: '식사·소화', tip: '점심은 편하게, 야식 생각 날 땐 양치부터 해보세요.' },
+    sleep: { label: '수면·집중', tip: '잠들기 전 화면은 멀리, 낮엔 5분이라도 움직여요.' },
+    skin: { label: '피부·순환', tip: '물을 자주 마시고 가벼운 걷기로 순환을 깨워요.' },
+    body: { label: '근육·자세', tip: '틈틈이 일어나 스트레칭하고 자세도 같이 봐요.' }
+  };
+  var DIAG_LEVELS = {
+    0: { badge: '아직 체크 전', title: '아직 체크한 항목이 없어요.', text: '내 얘기 같은 항목을 눌러주세요.' },
+    1: { badge: '가벼운 신호', title: '작은 습관만 바꿔도 충분해요.', text: '작은 습관부터 하나씩 바꿔보세요.' },
+    2: { badge: '루틴 점검', title: '하루 루틴을 같이 살펴봐요.', text: '무너진 부분부터 하나씩 고쳐보세요.' },
+    3: { badge: '같이 맞춰봐요', title: '혼자 버티기엔 벅찬 단계예요.', text: '굶지 말고 하루에 맞게 같이 설계해요.' }
+  };
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* ---------- 요소 ---------- */
+  var checkItems = Array.prototype.slice.call(document.querySelectorAll('.check-item'));
+  var checkCountEl = document.getElementById('checkCount');
+  var checkProgress = document.getElementById('checkProgress');
+  var diagCard = document.getElementById('diagCard');
+  var diagBadge = document.getElementById('diagBadge');
+  var diagTitle = document.getElementById('diagTitle');
+  var diagText = document.getElementById('diagText');
+  var diagFocus = document.getElementById('diagFocus');
+  var diagTags = document.getElementById('diagTags');
+  var formCheckNote = document.getElementById('formCheckNote');
+
+  var programCards = Array.prototype.slice.call(document.querySelectorAll('.program-card'));
+  var programOptions = Array.prototype.slice.call(document.querySelectorAll('.program-option'));
+  var programStatus = document.getElementById('programStatus');
+  var formProgramNote = document.getElementById('formProgramNote');
+
+  var goalChips = Array.prototype.slice.call(document.querySelectorAll('.goal-chip'));
+  var scoreBtns = Array.prototype.slice.call(document.querySelectorAll('.score-btn'));
+  var scoreNote = document.getElementById('scoreNote');
+
+  var form = document.getElementById('applyForm');
+  var donePanel = document.getElementById('donePanel');
+  var doneTitle = document.getElementById('doneTitle');
+  var againBtn = document.getElementById('againBtn');
+  var nameInput = document.getElementById('name');
+  var contactInput = document.getElementById('contact');
+  var nameErr = document.getElementById('nameErr');
+  var contactErr = document.getElementById('contactErr');
+  var sumName = document.getElementById('sumName');
+  var sumContact = document.getElementById('sumContact');
+  var sumProgram = document.getElementById('sumProgram');
+  var sumGoal = document.getElementById('sumGoal');
+  var sumChecks = document.getElementById('sumChecks');
+  var sumScore = document.getElementById('sumScore');
+  var copyBtn = document.getElementById('copyBtn');
+  var copyStatus = document.getElementById('copyStatus');
+  var copyFallback = document.getElementById('copyFallback');
+
+  var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
+  var scrollBtns = Array.prototype.slice.call(document.querySelectorAll('[data-scroll]'));
+
+  var currentProgram = '';
+  var currentGoal = '';
+  var currentScore = null;
+  var lastApp = null;
+
+  /* ---------- 체크리스트 + 자가진단 ---------- */
+  function getCheckedItems() {
+    var out = [];
+    for (var i = 0; i < checkItems.length; i++) {
+      var btn = checkItems[i];
+      if (btn.getAttribute('aria-pressed') === 'true') {
+        var id = btn.getAttribute('data-check');
+        var meta = CHECK_META[id];
+        if (meta) out.push({ id: id, tag: meta.tag, group: meta.group });
+      }
+    }
+    return out;
+  }
+
+  function updateChecklistDisplay() {
+    var items = getCheckedItems();
+    var count = items.length;
+    var total = checkItems.length;
+
+    if (checkCountEl) checkCountEl.textContent = count + ' / ' + total + '개';
+    if (checkProgress) checkProgress.style.width = (total ? Math.round(count / total * 100) : 0) + '%';
+
+    var level = count === 0 ? 0 : (count <= 3 ? 1 : (count <= 6 ? 2 : 3));
+    var d = DIAG_LEVELS[level];
+    if (diagCard) {
+      diagCard.classList.remove('level-0', 'level-1', 'level-2', 'level-3');
+      diagCard.classList.add('level-' + level);
+    }
+    if (diagBadge) diagBadge.textContent = d.badge;
+    if (diagTitle) diagTitle.textContent = d.title;
+
+    if (count === 0) {
+      if (diagText) diagText.textContent = d.text;
+      if (diagFocus) { diagFocus.hidden = true; diagFocus.textContent = ''; }
+      if (diagTags) { diagTags.hidden = true; diagTags.innerHTML = ''; }
+    } else {
+      var groupCounts = {};
+      items.forEach(function (it) { groupCounts[it.group] = (groupCounts[it.group] || 0) + 1; });
+      var topGroup = null;
+      var topCount = -1;
+      Object.keys(groupCounts).forEach(function (g) {
+        if (groupCounts[g] > topCount) { topCount = groupCounts[g]; topGroup = g; }
+      });
+      var group = GROUPS[topGroup];
+      if (diagText) {
+        diagText.textContent = group ? group.tip : d.text;
+      }
+      if (diagFocus) {
+        diagFocus.textContent = group ? ('먼저 챙겨볼 포인트 · ' + group.label) : '';
+        diagFocus.hidden = !group;
+      }
+      if (diagTags) {
+        diagTags.innerHTML = '';
+        items.forEach(function (it) {
+          var chip = document.createElement('span');
+          chip.className = 'diag-tag';
+          chip.textContent = it.tag;
+          diagTags.appendChild(chip);
+        });
+        diagTags.hidden = false;
+      }
+    }
+
+    if (formCheckNote) {
+      formCheckNote.textContent = count === 0
+        ? '체크한 항목은 신청서에 함께 담겨요.'
+        : '체크한 ' + count + '개 항목도 신청서에 함께 담겨요.';
+    }
+  }
+
+  checkItems.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = btn.getAttribute('aria-pressed') !== 'true';
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btn.classList.toggle('checked', next);
+      var id = btn.getAttribute('data-check');
+      if (next) store(K.check(id), '1'); else drop(K.check(id));
+      updateChecklistDisplay();
+    });
+  });
+
+  /* ---------- 진행 프로그램 선택 (카드 ↔ 신청 폼 자동 연동) ---------- */
+  function programLabel(value) {
+    return PROGRAMS[value] ? PROGRAMS[value].label : '';
+  }
+
+  function setProgram(value, persist) {
+    if (!PROGRAMS[value]) value = '';
+    currentProgram = value;
+    programCards.forEach(function (card) {
+      var on = card.getAttribute('data-program') === value;
+      card.setAttribute('aria-pressed', on ? 'true' : 'false');
+      card.classList.toggle('selected', on);
+    });
+    programOptions.forEach(function (btn) {
+      var on = btn.getAttribute('data-program-option') === value;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('selected', on);
+    });
+    if (programStatus) {
+      programStatus.textContent = value
+        ? '고르신 프로그램 · ' + programLabel(value)
+        : '위 카드나 아래 신청서에서 골라보세요.';
+    }
+    if (formProgramNote) {
+      formProgramNote.textContent = value
+        ? '고르신 프로그램: ' + programLabel(value)
+        : '위에서 고르면 여기에 표시돼요.';
+    }
+    if (persist) {
+      if (value) store(K.program, value); else drop(K.program);
+    }
+  }
+
+  function chooseProgram(value) {
+    setProgram(currentProgram === value ? '' : value, true);
+  }
+
+  programCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      chooseProgram(card.getAttribute('data-program'));
+    });
+  });
+  programOptions.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      chooseProgram(btn.getAttribute('data-program-option'));
+    });
+  });
+
+  /* ---------- 원하는 방향 ---------- */
+  function setGoal(value, persist) {
+    if (!GOALS[value]) value = '';
+    currentGoal = value;
+    goalChips.forEach(function (btn) {
+      var on = btn.getAttribute('data-goal') === value;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('selected', on);
+    });
+    if (persist) {
+      if (value) store(K.goal, value); else drop(K.goal);
+    }
+  }
+
+  goalChips.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var v = btn.getAttribute('data-goal');
+      setGoal(currentGoal === v ? '' : v, true);
+    });
+  });
+
+  /* ---------- 만족도 ---------- */
+  var SCORE_NOTE_DEFAULT = '지금 느낌과 가까운 숫자를 눌러주세요.';
+
+  function scoreText(n) {
+    if (!n) return SCORE_NOTE_DEFAULT;
+    if (n <= 3) return n + '점 · 지금이 바꿔볼 때예요.';
+    if (n <= 6) return n + '점 · 조금만 다듬으면 훨씬 좋아져요.';
+    if (n <= 8) return n + '점 · 잘하고 계세요. 이 흐름 그대로 가요.';
+    return n + '점 · 정말 좋아요! 지금 루틴 그대로 이어가요.';
+  }
+
+  function setScore(n, persist) {
+    currentScore = n || null;
+    scoreBtns.forEach(function (btn) {
+      var on = parseInt(btn.getAttribute('data-score'), 10) === n;
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.classList.toggle('selected', on);
+    });
+    if (scoreNote) scoreNote.textContent = scoreText(n);
+    if (persist) {
+      if (n) store(K.satisfaction, String(n)); else drop(K.satisfaction);
+    }
+  }
+
+  scoreBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      setScore(parseInt(btn.getAttribute('data-score'), 10), true);
+    });
+  });
+
+  /* ---------- 신청서 ---------- */
+  function clearError(input, errEl) {
+    if (input) input.removeAttribute('aria-invalid');
+    if (errEl) errEl.hidden = true;
+  }
+
+  function collectApp() {
+    var items = getCheckedItems();
+    return {
+      name: nameInput ? nameInput.value.trim() : '',
+      contact: contactInput ? contactInput.value.trim() : '',
+      program: currentProgram || '',
+      programLabel: currentProgram ? programLabel(currentProgram) : '',
+      goal: currentGoal || '',
+      goalLabel: currentGoal ? GOALS[currentGoal] : '',
+      checks: items.map(function (it) { return it.tag; }),
+      checkCount: items.length,
+      satisfaction: currentScore || null,
+      at: new Date().toISOString()
+    };
+  }
+
+  function showDone(app, focus) {
+    var a = app || {};
+    lastApp = a;
+    setCopyStatus('', false);
+    if (copyFallback) { copyFallback.value = ''; copyFallback.hidden = true; }
+    if (sumName) sumName.textContent = a.name || '—';
+    if (sumContact) sumContact.textContent = a.contact || '—';
+    if (sumProgram) {
+      sumProgram.textContent = a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요';
+    }
+    if (sumGoal) {
+      sumGoal.textContent = a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요';
+    }
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    if (sumChecks) {
+      sumChecks.textContent = checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요';
+    }
+    if (sumScore) sumScore.textContent = a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요';
+
+    if (form) form.hidden = true;
+    if (donePanel) donePanel.hidden = false;
+
+    if (focus) {
+      try { if (doneTitle) doneTitle.focus({ preventScroll: true }); } catch (e) { try { if (doneTitle) doneTitle.focus(); } catch (e2) {} }
+      if (donePanel && donePanel.scrollIntoView) {
+        donePanel.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      }
+    }
+  }
+
+  if (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput ? nameInput.value.trim() : '';
+      var contact = contactInput ? contactInput.value.trim() : '';
+      var ok = true;
+
+      if (!name) {
+        if (nameErr) nameErr.hidden = false;
+        if (nameInput) nameInput.setAttribute('aria-invalid', 'true');
+        ok = false;
+      } else {
+        clearError(nameInput, nameErr);
+      }
+      if (!contact) {
+        if (contactErr) contactErr.hidden = false;
+        if (contactInput) contactInput.setAttribute('aria-invalid', 'true');
+        ok = false;
+      } else {
+        clearError(contactInput, contactErr);
+      }
+      if (!ok) {
+        if (!name && nameInput) nameInput.focus();
+        else if (contactInput) contactInput.focus();
+        return;
+      }
+
+      var app = collectApp();
+      store(K.name, name);
+      store(K.contact, contact);
+      store(K.submittedAt, app.at);
+      store(K.application, JSON.stringify(app));
+      showDone(app, true);
+    });
+  }
+
+  if (nameInput) {
+    nameInput.addEventListener('input', function () {
+      store(K.name, nameInput.value);
+      if (nameInput.value.trim()) clearError(nameInput, nameErr);
+    });
+  }
+  if (contactInput) {
+    contactInput.addEventListener('input', function () {
+      store(K.contact, contactInput.value);
+      if (contactInput.value.trim()) clearError(contactInput, contactErr);
+    });
+  }
+
+  if (againBtn) {
+    againBtn.addEventListener('click', function () {
+      drop(K.name);
+      drop(K.contact);
+      drop(K.satisfaction);
+      drop(K.goal);
+      drop(K.submittedAt);
+      drop(K.application);
+
+      lastApp = null;
+      setCopyStatus('', false);
+      if (copyFallback) { copyFallback.value = ''; copyFallback.hidden = true; }
+
+      if (nameInput) nameInput.value = '';
+      if (contactInput) contactInput.value = '';
+      clearError(nameInput, nameErr);
+      clearError(contactInput, contactErr);
+      setScore(null, false);
+      setGoal('', false);
+
+      if (donePanel) donePanel.hidden = true;
+      if (form) form.hidden = false;
+
+      try { if (nameInput) nameInput.focus({ preventScroll: true }); } catch (e) { try { if (nameInput) nameInput.focus(); } catch (e2) {} }
+      var applySec = document.getElementById('apply');
+      if (applySec && applySec.scrollIntoView) {
+        applySec.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  /* ---------- 신청 내용 복사 · 카카오톡 바로 상담 ---------- */
+  function setCopyStatus(message, isError) {
+    if (!copyStatus) return;
+    copyStatus.textContent = message || '';
+    copyStatus.hidden = !message;
+    copyStatus.classList.toggle('is-error', !!isError && !!message);
+  }
+
+  function buildApplicationText() {
+    var a = lastApp;
+    if (!a) {
+      try { a = collectApp(); } catch (e) { a = {}; }
+    }
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    var program = a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요';
+    var goal = a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요';
+    var lines = [
+      '[다이어트 1:1 무료 상담 신청]',
+      '· 진행 프로그램: ' + program,
+      '· 원하는 방향: ' + goal,
+      '· 이름: ' + (a.name || '—'),
+      '· 연락처: ' + (a.contact || '—'),
+      '· 체크한 항목: ' + (checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요'),
+      '· 지금 컨디션 만족도: ' + (a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요')
+    ];
+    return lines.join('\n');
+  }
+
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try {
+        ta.focus();
+        ta.select();
+        try { ta.setSelectionRange(0, text.length); } catch (e) {}
+        ok = !!(document.execCommand && document.execCommand('copy'));
+      } catch (e) { ok = false; }
+      try { document.body.removeChild(ta); } catch (e) {}
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function copyApplicationText(text) {
+    try {
+      var nav = window.navigator;
+      if (nav && nav.clipboard && typeof nav.clipboard.writeText === 'function') {
+        return nav.clipboard.writeText(text).then(
+          function () { return true; },
+          function () { return legacyCopy(text); }
+        );
+      }
+    } catch (e) {}
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  if (copyBtn) {
+    copyBtn.addEventListener('click', function () {
+      var text = buildApplicationText();
+      copyApplicationText(text).then(function (ok) {
+        if (ok) {
+          if (copyFallback) { copyFallback.hidden = true; copyFallback.value = ''; }
+          setCopyStatus('신청 내용을 복사했어요. 카카오톡 오픈채팅에 붙여넣어 보내주세요.', false);
+        } else {
+          if (copyFallback) {
+            copyFallback.value = text;
+            copyFallback.hidden = false;
+          }
+          setCopyStatus('자동 복사가 안 되면 아래 내용을 길게 눌러서 복사해 주세요.', true);
+        }
+      });
+    });
+  }
+
+  /* ---------- FAQ 아코디언 ---------- */
+  faqBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var item = btn.closest ? btn.closest('.faq-item') : null;
+      if (!item) return;
+      var open = !item.classList.contains('open');
+      item.classList.toggle('open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      if (panel) panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    });
+  });
+
+  /* ---------- 부드러운 이동 버튼 ---------- */
+  scrollBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = document.getElementById(btn.getAttribute('data-scroll'));
+      if (!target) return;
+      if (target.scrollIntoView) {
+        target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+      try { target.focus({ preventScroll: true }); } catch (e) {}
+    });
+  });
+
+  /* ---------- 저장해 둔 값 불러오기 (여기서는 아무것도 쓰지 않는다) ---------- */
+  checkItems.forEach(function (btn) {
+    var id = btn.getAttribute('data-check');
+    if (read(K.check(id)) === '1') {
+      btn.setAttribute('aria-pressed', 'true');
+      btn.classList.add('checked');
+    }
+  });
+  updateChecklistDisplay();
+
+  var savedProgram = read(K.program);
+  setProgram(savedProgram && PROGRAMS[savedProgram] ? savedProgram : '', false);
+
+  var savedGoal = read(K.goal);
+  setGoal(savedGoal && GOALS[savedGoal] ? savedGoal : '', false);
+
+  var savedSat = read(K.satisfaction);
+  setScore(savedSat && /^([1-9]|10)$/.test(savedSat) ? parseInt(savedSat, 10) : null, false);
+
+  var savedName = read(K.name);
+  if (savedName !== null && nameInput) nameInput.value = savedName;
+  var savedContact = read(K.contact);
+  if (savedContact !== null && contactInput) contactInput.value = savedContact;
+
+  var savedAppRaw = read(K.application);
+  if (savedAppRaw) {
+    try {
+      showDone(JSON.parse(savedAppRaw), false);
+    } catch (e) {
+      showDone(collectApp(), false);
+    }
+  } else if (read(K.submittedAt)) {
+    showDone(collectApp(), false);
+  }
+})();
+</script>
+</body>
+</html>
