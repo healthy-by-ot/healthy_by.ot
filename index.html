@@ -627,6 +627,41 @@ h1 {
   box-shadow: var(--shadow-lg);
 }
 #applyForm { display: grid; gap: 20px; }
+.apply-checks {
+  margin-bottom: 18px;
+  padding: 14px 16px;
+  border: 1.5px solid var(--pill-teal-border);
+  border-radius: 16px;
+  background: var(--teal-soft);
+  display: grid;
+  gap: 8px;
+}
+.apply-checks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px 10px; flex-wrap: wrap; }
+.apply-checks-label { font-size: 13px; font-weight: 800; color: var(--teal-ink); }
+.apply-checks-edit {
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--brand-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.apply-checks-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.apply-checks-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--pill-teal-border);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.apply-checks-empty { font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
+.apply-checks-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
 .field { display: grid; gap: 7px; min-width: 0; }
 .field legend, .field > label {
   display: block;
@@ -1198,6 +1233,15 @@ h1 {
         <p class="section-desc">이름과 연락처만 남겨주세요. (아직 초안이라 실제 전송은 안 돼요.)</p>
       </div>
       <div class="apply-card">
+        <div class="apply-checks" id="applyChecks" aria-live="polite">
+          <div class="apply-checks-head">
+            <span class="apply-checks-label">함께 담을 체크 항목</span>
+            <button type="button" class="apply-checks-edit" id="applyChecksEdit" data-scroll="check">체크리스트에서 고치기</button>
+          </div>
+          <div class="apply-checks-tags" id="applyChecksTags" hidden></div>
+          <p class="apply-checks-empty" id="applyChecksEmpty">아직 체크한 항목이 없어요. 체크리스트에서 내 얘기 같은 항목을 골라주세요.</p>
+          <p class="apply-checks-note" id="applyChecksNote">체크리스트에서 고른 항목이 신청서와 복사 내용에 그대로 담겨요.</p>
+        </div>
         <form id="applyForm" novalidate>
           <fieldset class="field">
             <legend>진행 프로그램</legend>
@@ -1422,7 +1466,12 @@ h1 {
   var diagText = document.getElementById('diagText');
   var diagFocus = document.getElementById('diagFocus');
   var diagTags = document.getElementById('diagTags');
+  var diagApplyBtn = document.getElementById('diagApplyBtn');
   var formCheckNote = document.getElementById('formCheckNote');
+  var applyChecks = document.getElementById('applyChecks');
+  var applyChecksTags = document.getElementById('applyChecksTags');
+  var applyChecksEmpty = document.getElementById('applyChecksEmpty');
+  var applyChecksNote = document.getElementById('applyChecksNote');
 
   var programCards = Array.prototype.slice.call(document.querySelectorAll('.program-card'));
   var programOptions = Array.prototype.slice.call(document.querySelectorAll('.program-option'));
@@ -1458,6 +1507,7 @@ h1 {
   var currentGoal = '';
   var currentScore = null;
   var lastApp = null;
+  var reapplyNeeded = false;
 
   /* ---------- 체크리스트 + 자가진단 ---------- */
   function getCheckedItems() {
@@ -1522,10 +1572,81 @@ h1 {
       }
     }
 
+    renderApplyChecks(items);
+  }
+
+  /* 신청서 영역에 지금 체크한 항목을 그대로 보여준다 */
+  function renderApplyChecks(items) {
+    var list = items || getCheckedItems();
+    var count = list.length;
+    if (applyChecksTags) {
+      applyChecksTags.innerHTML = '';
+      list.forEach(function (it) {
+        var chip = document.createElement('span');
+        chip.className = 'apply-checks-tag';
+        chip.textContent = it.tag;
+        applyChecksTags.appendChild(chip);
+      });
+      applyChecksTags.hidden = count === 0;
+    }
+    if (applyChecksEmpty) applyChecksEmpty.hidden = count > 0;
+    if (applyChecksNote) {
+      applyChecksNote.textContent = count
+        ? '이 ' + count + '개 항목이 신청서와 복사 내용에 그대로 담겨요.'
+        : '체크리스트에서 내 얘기 같은 항목을 누르면 여기에 담겨요.';
+    }
     if (formCheckNote) {
-      formCheckNote.textContent = count === 0
-        ? '체크한 항목은 신청서에 함께 담겨요.'
-        : '체크한 ' + count + '개 항목도 신청서에 함께 담겨요.';
+      formCheckNote.textContent = reapplyNeeded
+        ? '체크한 항목이 바뀌었어요. 바뀐 내용으로 신청서를 다시 남겨주세요.'
+        : (count === 0
+            ? '체크한 항목은 신청서에 함께 담겨요.'
+            : '위에서 체크한 ' + count + '개 항목도 이 신청서에 함께 담겨요.');
+    }
+  }
+
+  function syncApplyChecksVisibility() {
+    if (!applyChecks) return;
+    applyChecks.hidden = !!(donePanel && !donePanel.hidden);
+  }
+
+  function currentApplicationKey() {
+    return JSON.stringify({
+      program: currentProgram || '',
+      goal: currentGoal || '',
+      checks: getCheckedItems().map(function (it) { return it.tag; }),
+      satisfaction: currentScore || null
+    });
+  }
+
+  function applicationKeyOf(a) {
+    var x = a || {};
+    return JSON.stringify({
+      program: x.program || '',
+      goal: x.goal || '',
+      checks: Array.isArray(x.checks) ? x.checks : [],
+      satisfaction: x.satisfaction || null
+    });
+  }
+
+  function isApplicationStale() {
+    if (!lastApp) return false;
+    return applicationKeyOf(lastApp) !== currentApplicationKey();
+  }
+
+  /* 이미 신청서를 냈더라도 체크 항목이 바뀌었으면, 바뀐 내용으로 다시 신청할 수 있게 폼을 연다 */
+  function openFormView(reapply) {
+    reapplyNeeded = !!reapply;
+    if (donePanel) donePanel.hidden = true;
+    if (form) form.hidden = false;
+    setCopyStatus('', false);
+    if (copyFallback) { copyFallback.value = ''; copyFallback.hidden = true; }
+    renderApplyChecks(getCheckedItems());
+    syncApplyChecksVisibility();
+  }
+
+  function handleSelectionChange() {
+    if (donePanel && !donePanel.hidden && isApplicationStale()) {
+      openFormView(true);
     }
   }
 
@@ -1537,8 +1658,19 @@ h1 {
       var id = btn.getAttribute('data-check');
       if (next) store(K.check(id), '1'); else drop(K.check(id));
       updateChecklistDisplay();
+      handleSelectionChange();
     });
   });
+
+  if (diagApplyBtn) {
+    diagApplyBtn.addEventListener('click', function () {
+      if (donePanel && !donePanel.hidden) {
+        openFormView(isApplicationStale());
+      } else {
+        renderApplyChecks(getCheckedItems());
+      }
+    });
+  }
 
   /* ---------- 진행 프로그램 선택 (카드 ↔ 신청 폼 자동 연동) ---------- */
   function programLabel(value) {
@@ -1575,6 +1707,7 @@ h1 {
 
   function chooseProgram(value) {
     setProgram(currentProgram === value ? '' : value, true);
+    handleSelectionChange();
   }
 
   programCards.forEach(function (card) {
@@ -1606,6 +1739,7 @@ h1 {
     btn.addEventListener('click', function () {
       var v = btn.getAttribute('data-goal');
       setGoal(currentGoal === v ? '' : v, true);
+      handleSelectionChange();
     });
   });
 
@@ -1636,6 +1770,7 @@ h1 {
   scoreBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
       setScore(parseInt(btn.getAttribute('data-score'), 10), true);
+      handleSelectionChange();
     });
   });
 
@@ -1682,6 +1817,9 @@ h1 {
 
     if (form) form.hidden = true;
     if (donePanel) donePanel.hidden = false;
+    reapplyNeeded = false;
+    renderApplyChecks(getCheckedItems());
+    syncApplyChecksVisibility();
 
     if (focus) {
       try { if (doneTitle) doneTitle.focus({ preventScroll: true }); } catch (e) { try { if (doneTitle) doneTitle.focus(); } catch (e2) {} }
@@ -1760,8 +1898,11 @@ h1 {
       setScore(null, false);
       setGoal('', false);
 
+      reapplyNeeded = false;
       if (donePanel) donePanel.hidden = true;
       if (form) form.hidden = false;
+      renderApplyChecks(getCheckedItems());
+      syncApplyChecksVisibility();
 
       try { if (nameInput) nameInput.focus({ preventScroll: true }); } catch (e) { try { if (nameInput) nameInput.focus(); } catch (e2) {} }
       var applySec = document.getElementById('apply');
@@ -1907,6 +2048,8 @@ h1 {
   if (savedAppRaw) {
     try {
       showDone(JSON.parse(savedAppRaw), false);
+      /* 그 뒤 체크 항목이 바뀌었으면, 바뀐 결과로 다시 신청할 수 있게 신청서 폼을 보여준다 */
+      if (isApplicationStale()) openFormView(true);
     } catch (e) {
       showDone(collectApp(), false);
     }
