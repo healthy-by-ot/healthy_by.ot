@@ -492,8 +492,9 @@ h1 {
 .copm-domain h4 { font-size: 13.5px; font-weight: 800; color: var(--brand-ink); }
 .copm-domain p { margin-top: 2px; font-size: 12.8px; line-height: 1.55; color: var(--muted); }
 
-/* ---------- 체크리스트 + 자가진단 ---------- */
+/* ---------- 문진형 체크리스트(Q1~Q16) + 자가진단 ---------- */
 .check-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+.check-main { min-width: 0; display: grid; gap: 12px; }
 .check-card {
   min-width: 0;
   background: var(--surface);
@@ -502,6 +503,8 @@ h1 {
   padding: 18px;
   box-shadow: var(--shadow);
 }
+.check-head-card { padding: 16px 18px; }
+.check-head-card .progress { margin-bottom: 0; }
 .check-top {
   display: flex;
   flex-wrap: wrap;
@@ -522,50 +525,71 @@ h1 {
   background: linear-gradient(90deg, var(--brand), var(--teal));
   transition: width .25s ease;
 }
-.check-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
-.check-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  width: 100%;
+.q-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.q-card {
   min-width: 0;
-  min-height: 56px;
-  text-align: left;
-  padding: 11px 13px;
-  border-radius: var(--r-sm);
-  border: 1.5px solid var(--border);
   background: var(--surface);
-  color: var(--ink);
-  transition: transform .12s ease, border-color .16s ease, background-color .16s ease, box-shadow .16s ease;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 18px 18px 20px;
+  box-shadow: var(--shadow-sm);
+  display: grid;
+  gap: 12px;
+  scroll-margin-top: 76px;
 }
-.check-item:active { transform: scale(.992); }
-.check-item[aria-pressed="true"] {
+.q-title { font-size: 15.5px; font-weight: 800; line-height: 1.45; letter-spacing: -.015em; color: var(--ink); }
+.q-hint { margin-top: -7px; font-size: 12.5px; font-weight: 600; color: var(--muted); line-height: 1.4; }
+.q-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.q-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-align: center;
+  transition: transform .12s ease, border-color .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+.q-chip:active { transform: scale(.97); }
+.q-chip[aria-pressed="true"] {
   border-color: var(--brand);
   background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 800;
   box-shadow: 0 0 0 1px var(--brand);
 }
-.check-mark {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  margin-top: 1px;
-  border-radius: 7px;
-  border: 1.5px solid var(--border-strong);
+.q-chips.is-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.q-chips.is-stack .q-chip {
+  justify-content: flex-start;
+  text-align: left;
+  border-radius: var(--r-sm);
+  padding: 11px 15px;
   background: var(--surface);
-  color: transparent;
-  display: grid;
-  place-items: center;
-  transition: background-color .16s ease, border-color .16s ease, color .16s ease;
 }
-.check-mark .icon { width: 14px; height: 14px; stroke-width: 3; }
-.check-item[aria-pressed="true"] .check-mark {
-  background: var(--brand-fill);
-  border-color: var(--brand-fill);
-  color: var(--brand-fill-ink);
+.q-chips.is-stack .q-chip[aria-pressed="true"] { background: var(--brand-soft); }
+.q-input-wrap { position: relative; display: flex; align-items: center; min-width: 0; }
+.q-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0 56px 0 14px;
+  border-radius: var(--r-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--input-bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 700;
+  outline: none;
+  transition: border-color .16s ease, box-shadow .16s ease;
 }
-.check-text { display: grid; gap: 1px; min-width: 0; }
-.check-tag { font-size: 12px; font-weight: 800; color: var(--teal-ink); line-height: 1.45; }
-.check-desc { font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+.q-input::placeholder { color: var(--faint); font-weight: 500; opacity: 1; }
+.q-input:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.q-unit { position: absolute; right: 16px; font-size: 14px; font-weight: 700; color: var(--muted); pointer-events: none; }
 
 .diag-card {
   min-width: 0;
@@ -653,6 +677,8 @@ h1 {
 .apply-checks-tag {
   display: inline-flex;
   align-items: center;
+  gap: 4px;
+  max-width: 100%;
   padding: 4px 11px;
   border-radius: 999px;
   background: var(--surface);
@@ -661,7 +687,10 @@ h1 {
   font-size: 13px;
   font-weight: 700;
   line-height: 1.45;
+  white-space: normal;
+  text-align: left;
 }
+.apply-checks-tag b { flex: none; font-weight: 800; color: var(--teal-ink); }
 .apply-checks-empty { font-size: 13.5px; line-height: 1.6; color: var(--ink-soft); }
 .apply-checks-result {
   padding: 9px 11px;
@@ -845,6 +874,7 @@ h1 {
 .done-summary > div:last-child { border-bottom: 0; }
 .done-summary dt { flex: none; font-size: 12.5px; font-weight: 600; color: var(--muted); padding-top: 1px; }
 .done-summary dd { min-width: 0; font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--ink); text-align: right; }
+#sumChecks, #sumResult { text-align: left; }
 .done-actions { display: grid; gap: 8px; width: 100%; max-width: 540px; margin-top: 4px; }
 .copy-btn {
   display: flex;
@@ -970,7 +1000,6 @@ h1 {
 /* ---------- 넓은 화면 ---------- */
 @media (min-width: 560px) {
   .field-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-  .check-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 820px) {
   .hero { padding-top: 48px; }
@@ -991,7 +1020,7 @@ h1 {
 }
 @media (hover: hover) {
   .top-cta:hover, .btn-primary:hover, .submit-btn:hover { background: var(--brand-fill-hover); }
-  .btn-ghost:hover, .option-btn:hover, .check-item:hover, .score-btn:hover, .again-btn:hover { border-color: var(--brand); }
+  .btn-ghost:hover, .option-btn:hover, .q-chip:hover, .score-btn:hover, .again-btn:hover { border-color: var(--brand); }
   .kakao-btn:hover { background: var(--kakao-bg-hover); }
   .copy-btn:hover { background: var(--brand-soft-2); }
   .program-card:hover { border-color: var(--border-strong); }
@@ -1173,73 +1202,194 @@ h1 {
       </aside>
     </section>
 
-    <!-- 4) 내 몸 상태 체크리스트 + 자가진단 -->
+    <!-- 4) 내 몸 상태 문진(Q1~Q16) + 자가진단 -->
     <section class="section" id="check" aria-labelledby="check-title" tabindex="-1">
       <div class="section-head">
-        <h2 id="check-title">요즘 내 몸, 이런 신호 보내고 있나요?</h2>
-        <p class="section-desc">내 얘기 같은 항목을 눌러주세요. 지금 챙길 걸 바로 알려드려요.</p>
+        <h2 id="check-title">지금 내 몸, 16가지 질문으로 알려주세요</h2>
+        <p class="section-desc">숫자는 칸에 적고, 동그라미는 눌러서 골라주세요. 답한 내용은 상담 신청서에 함께 담겨요.</p>
       </div>
       <div class="check-layout">
-        <div class="check-card">
-          <div class="check-top">
-            <div class="check-count-wrap">
-              <span>체크한 항목</span>
-              <strong id="checkCount">0 / 10개</strong>
+        <div class="check-main">
+          <div class="check-card check-head-card">
+            <div class="check-top">
+              <div class="check-count-wrap">
+                <span>답한 문항</span>
+                <strong id="checkCount">0 / 16</strong>
+              </div>
+              <span class="check-tip">16문항 · 1분이면 돼요</span>
             </div>
-            <span class="check-tip">여러 개 골라도 돼요</span>
+            <div class="progress" role="presentation"><div class="progress-fill" id="checkProgress"></div></div>
           </div>
-          <div class="progress" role="presentation"><div class="progress-fill" id="checkProgress"></div></div>
-          <div class="check-list">
-            <button type="button" class="check-item" data-check="weight" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">체중·뱃살 고민</span><span class="check-desc">체중이 늘고 아랫배·복부지방이 신경 쓰여요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="morning" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">아침 피로</span><span class="check-desc">자고 일어나도 개운하지 않고 쉽게 피로해요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="drowsy" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">식후 식곤증</span><span class="check-desc">밥 먹고 나면 오후에 졸음이 쏟아져요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="irregular" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">불규칙한 식사</span><span class="check-desc">아침을 거의 거르거나 식사 시간이 불규칙해요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="water" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">물 섭취 부족</span><span class="check-desc">하루에 마시는 물 양이 턱없이 부족해요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="night" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">야식·식단 고민</span><span class="check-desc">밤마다 야식이 당기고 혼자선 식단 조절이 어려워요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="digest" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">소화·변비</span><span class="check-desc">속이 자주 더부룩하거나 변비 때문에 불편해요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="puffy" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">자주 붓기</span><span class="check-desc">몸이 자주 붓고 무거운 느낌이 들어요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="active" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">활동량 부족</span><span class="check-desc">하루 종일 움직임이 적고 운동을 이어가기 힘들어요</span></span>
-            </button>
-            <button type="button" class="check-item" data-check="giveup" aria-pressed="false">
-              <span class="check-mark" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-              <span class="check-text"><span class="check-tag">혼자 포기·요요</span><span class="check-desc">혼자 하다 금방 포기하거나 요요를 겪은 적이 있어요</span></span>
-            </button>
+
+          <div class="q-list">
+            <div class="q-card" data-q="q1" data-type="number">
+              <h3 class="q-title" id="q1-title">Q1. 키는 몇 cm인가요?</h3>
+              <div class="q-input-wrap">
+                <input class="q-input" id="q1" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예) 162" aria-labelledby="q1-title">
+                <span class="q-unit" aria-hidden="true">cm</span>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q2" data-type="single">
+              <h3 class="q-title" id="q2-title">Q2. 연령대는 어떻게 되시나요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q2-title">
+                <button type="button" class="q-chip" data-value="20대" aria-pressed="false">20대</button>
+                <button type="button" class="q-chip" data-value="30대" aria-pressed="false">30대</button>
+                <button type="button" class="q-chip" data-value="40대" aria-pressed="false">40대</button>
+                <button type="button" class="q-chip" data-value="50대" aria-pressed="false">50대</button>
+                <button type="button" class="q-chip" data-value="60대 이상" aria-pressed="false">60대 이상</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q3" data-type="number">
+              <h3 class="q-title" id="q3-title">Q3. 현재 체중은 몇 kg인가요?</h3>
+              <div class="q-input-wrap">
+                <input class="q-input" id="q3" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예) 60" aria-labelledby="q3-title">
+                <span class="q-unit" aria-hidden="true">kg</span>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q4" data-type="number">
+              <h3 class="q-title" id="q4-title">Q4. 목표 체중은 몇 kg인가요?</h3>
+              <div class="q-input-wrap">
+                <input class="q-input" id="q4" type="text" inputmode="decimal" autocomplete="off" maxlength="6" placeholder="예) 52" aria-labelledby="q4-title">
+                <span class="q-unit" aria-hidden="true">kg</span>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q5" data-type="single">
+              <h3 class="q-title" id="q5-title">Q5. 최근 6개월 동안 체중 변화는 어떤가요?</h3>
+              <div class="q-chips is-stack" role="group" aria-labelledby="q5-title">
+                <button type="button" class="q-chip" data-value="5kg 이상 증가" aria-pressed="false">5kg 이상 증가</button>
+                <button type="button" class="q-chip" data-value="3~5kg 증가" aria-pressed="false">3~5kg 증가</button>
+                <button type="button" class="q-chip" data-value="큰 변화 없음" aria-pressed="false">큰 변화 없음</button>
+                <button type="button" class="q-chip" data-value="조금 감소했다" aria-pressed="false">조금 감소했다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q6" data-type="single">
+              <h3 class="q-title" id="q6-title">Q6. 현재 식사 패턴은 어떤가요?</h3>
+              <div class="q-chips is-stack" role="group" aria-labelledby="q6-title">
+                <button type="button" class="q-chip" data-value="하루 3끼 규칙적으로 먹는다" aria-pressed="false">하루 3끼 규칙적으로 먹는다</button>
+                <button type="button" class="q-chip" data-value="하루 2끼 정도 먹는다" aria-pressed="false">하루 2끼 정도 먹는다</button>
+                <button type="button" class="q-chip" data-value="하루 1끼 또는 불규칙하다" aria-pressed="false">하루 1끼 또는 불규칙하다</button>
+                <button type="button" class="q-chip" data-value="야식이 많다" aria-pressed="false">야식이 많다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q7" data-type="single">
+              <h3 class="q-title" id="q7-title">Q7. 평균 수면 시간은 어느 정도인가요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q7-title">
+                <button type="button" class="q-chip" data-value="5시간 이하" aria-pressed="false">5시간 이하</button>
+                <button type="button" class="q-chip" data-value="6~7시간" aria-pressed="false">6~7시간</button>
+                <button type="button" class="q-chip" data-value="8시간 이상" aria-pressed="false">8시간 이상</button>
+                <button type="button" class="q-chip" data-value="불규칙하다" aria-pressed="false">불규칙하다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q8" data-type="single">
+              <h3 class="q-title" id="q8-title">Q8. 현재 운동 습관은 어떤가요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q8-title">
+                <button type="button" class="q-chip" data-value="거의 하지 않는다" aria-pressed="false">거의 하지 않는다</button>
+                <button type="button" class="q-chip" data-value="주 1~2회" aria-pressed="false">주 1~2회</button>
+                <button type="button" class="q-chip" data-value="주 3회 이상" aria-pressed="false">주 3회 이상</button>
+                <button type="button" class="q-chip" data-value="매일 운동한다" aria-pressed="false">매일 운동한다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q9" data-type="multi">
+              <h3 class="q-title" id="q9-title">Q9. 지금까지 다이어트를 어떤 방식으로 해보셨나요?</h3>
+              <p class="q-hint">복수 선택 가능</p>
+              <div class="q-chips is-stack" role="group" aria-labelledby="q9-title">
+                <button type="button" class="q-chip" data-value="혼자 해봤다" aria-pressed="false">혼자 해봤다</button>
+                <button type="button" class="q-chip" data-value="PT 또는 프로그램 도움을 받아봤다" aria-pressed="false">PT 또는 프로그램 도움을 받아봤다</button>
+                <button type="button" class="q-chip" data-value="병원 다이어트, 약을 해봤다" aria-pressed="false">병원 다이어트, 약을 해봤다</button>
+                <button type="button" class="q-chip" data-value="제대로 해본 적 없다" aria-pressed="false">제대로 해본 적 없다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q10" data-type="multi">
+              <h3 class="q-title" id="q10-title">Q10. 다이어트를 할 때 가장 어려웠던 점은 무엇인가요?</h3>
+              <p class="q-hint">복수 선택 가능</p>
+              <div class="q-chips" role="group" aria-labelledby="q10-title">
+                <button type="button" class="q-chip" data-value="식단 조절" aria-pressed="false">식단 조절</button>
+                <button type="button" class="q-chip" data-value="운동 지속" aria-pressed="false">운동 지속</button>
+                <button type="button" class="q-chip" data-value="혼자 하다 포기" aria-pressed="false">혼자 하다 포기</button>
+                <button type="button" class="q-chip" data-value="요요" aria-pressed="false">요요</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q11" data-type="multi">
+              <h3 class="q-title" id="q11-title">Q11. 현재 병원에서 진단받은 질환이 있으신가요?</h3>
+              <p class="q-hint">복수 선택 가능</p>
+              <div class="q-chips" role="group" aria-labelledby="q11-title">
+                <button type="button" class="q-chip" data-value="없다" data-exclusive="true" aria-pressed="false">없다</button>
+                <button type="button" class="q-chip" data-value="당뇨" aria-pressed="false">당뇨</button>
+                <button type="button" class="q-chip" data-value="고혈압" aria-pressed="false">고혈압</button>
+                <button type="button" class="q-chip" data-value="갑상선 질환" aria-pressed="false">갑상선 질환</button>
+                <button type="button" class="q-chip" data-value="신장 질환" aria-pressed="false">신장 질환</button>
+                <button type="button" class="q-chip" data-value="기타" aria-pressed="false">기타</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q12" data-type="single">
+              <h3 class="q-title" id="q12-title">Q12. 현재 병원에서 처방받아 복용 중인 약이 있으신가요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q12-title">
+                <button type="button" class="q-chip" data-value="없다" aria-pressed="false">없다</button>
+                <button type="button" class="q-chip" data-value="있다" aria-pressed="false">있다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q13" data-type="multi">
+              <h3 class="q-title" id="q13-title">Q13. 특정 식품에 알레르기가 있으신가요?</h3>
+              <p class="q-hint">복수 선택 가능</p>
+              <div class="q-chips" role="group" aria-labelledby="q13-title">
+                <button type="button" class="q-chip" data-value="없다" data-exclusive="true" aria-pressed="false">없다</button>
+                <button type="button" class="q-chip" data-value="대두" aria-pressed="false">대두</button>
+                <button type="button" class="q-chip" data-value="유제품" aria-pressed="false">유제품</button>
+                <button type="button" class="q-chip" data-value="기타" aria-pressed="false">기타</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q14" data-type="single">
+              <h3 class="q-title" id="q14-title">Q14. 현재 임신 중이거나 수유 중이신가요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q14-title">
+                <button type="button" class="q-chip" data-value="해당 없음" aria-pressed="false">해당 없음</button>
+                <button type="button" class="q-chip" data-value="임신 중" aria-pressed="false">임신 중</button>
+                <button type="button" class="q-chip" data-value="수유 중" aria-pressed="false">수유 중</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q15" data-type="single">
+              <h3 class="q-title" id="q15-title">Q15. 현재 변비가 있으신가요?</h3>
+              <div class="q-chips" role="group" aria-labelledby="q15-title">
+                <button type="button" class="q-chip" data-value="없다" aria-pressed="false">없다</button>
+                <button type="button" class="q-chip" data-value="가끔 있다" aria-pressed="false">가끔 있다</button>
+                <button type="button" class="q-chip" data-value="자주 있다" aria-pressed="false">자주 있다</button>
+              </div>
+            </div>
+
+            <div class="q-card" data-q="q16" data-type="multi">
+              <h3 class="q-title" id="q16-title">Q16. 현재 가장 고민되는 부분은 무엇인가요?</h3>
+              <p class="q-hint">복수 선택 가능</p>
+              <div class="q-chips" role="group" aria-labelledby="q16-title">
+                <button type="button" class="q-chip" data-value="뱃살" aria-pressed="false">뱃살</button>
+                <button type="button" class="q-chip" data-value="체중 증가" aria-pressed="false">체중 증가</button>
+                <button type="button" class="q-chip" data-value="체력 저하" aria-pressed="false">체력 저하</button>
+                <button type="button" class="q-chip" data-value="붓기" aria-pressed="false">붓기</button>
+                <button type="button" class="q-chip" data-value="건강 관리" aria-pressed="false">건강 관리</button>
+              </div>
+            </div>
           </div>
         </div>
 
         <aside class="diag-card level-0" id="diagCard" aria-live="polite">
           <div class="diag-head">
             <h3 class="diag-title">🩺 체크 결과 한마디</h3>
-            <span class="diag-badge" id="diagBadge">아직 체크 전</span>
+            <span class="diag-badge" id="diagBadge">아직 답 전</span>
           </div>
-          <p class="diag-result-title" id="diagTitle">아직 체크한 항목이 없어요.</p>
-          <p class="diag-result-text" id="diagText">내 얘기 같은 항목을 눌러주세요.</p>
+          <p class="diag-result-title" id="diagTitle">아직 답한 문항이 없어요.</p>
+          <p class="diag-result-text" id="diagText">위 문진에서 내 얘기 같은 항목을 눌러주세요.</p>
           <p class="diag-focus" id="diagFocus" hidden></p>
           <div class="diag-tags" id="diagTags" hidden></div>
           <button type="button" class="btn-ghost btn-sm" id="diagApplyBtn" data-scroll="apply">이 결과로 상담 신청하기</button>
@@ -1258,15 +1408,15 @@ h1 {
         <div class="apply-checks" id="applyChecks" aria-live="polite">
           <div class="apply-checks-head">
             <span class="apply-checks-label">함께 담을 체크 항목</span>
-            <button type="button" class="apply-checks-edit" id="applyChecksEdit" data-scroll="check">체크리스트에서 고치기</button>
+            <button type="button" class="apply-checks-edit" id="applyChecksEdit" data-scroll="check">문진에서 고치기</button>
           </div>
           <div class="apply-checks-tags" id="applyChecksTags" hidden></div>
-          <p class="apply-checks-empty" id="applyChecksEmpty">아직 체크한 항목이 없어요. 체크리스트에서 내 얘기 같은 항목을 골라주세요.</p>
+          <p class="apply-checks-empty" id="applyChecksEmpty">아직 답한 문항이 없어요. 위 문진에서 내 얘기 같은 항목을 눌러주세요.</p>
           <div class="apply-checks-result">
             <span class="apply-checks-result-label">체크 결과 한마디</span>
-            <span class="apply-checks-result-text" id="applyChecksResult">아직 체크한 항목이 없어요.</span>
+            <span class="apply-checks-result-text" id="applyChecksResult">아직 답한 문항이 없어요.</span>
           </div>
-          <p class="apply-checks-note" id="applyChecksNote">체크리스트에서 고른 항목이 신청서와 복사 내용에 그대로 담겨요.</p>
+          <p class="apply-checks-note" id="applyChecksNote">문진에서 답한 내용이 신청서와 복사 내용에 그대로 담겨요.</p>
         </div>
         <form id="applyForm" novalidate>
           <fieldset class="field">
@@ -1319,7 +1469,7 @@ h1 {
             <p class="score-note" id="scoreNote" aria-live="polite">지금 느낌과 가까운 숫자를 눌러주세요.</p>
           </fieldset>
 
-          <p class="form-check-note" id="formCheckNote">체크한 항목은 신청서에 함께 담겨요.</p>
+          <p class="form-check-note" id="formCheckNote">답한 문진은 신청서에 함께 담겨요.</p>
 
           <button type="submit" class="submit-btn">
             <span>상담 신청 남기기</span>
@@ -1433,7 +1583,7 @@ h1 {
     program: PREFIX + 'program',
     submittedAt: PREFIX + 'submittedAt',
     application: PREFIX + 'application',
-    check: function (id) { return PREFIX + 'check.' + id; }
+    answer: function (id) { return PREFIX + 'answer.' + id; }
   };
 
   function read(key) {
@@ -1457,86 +1607,206 @@ h1 {
     muscle: '근육 키우기',
     recovery: '컨디션·루틴 회복'
   };
-  var CHECK_META = {
-    weight: { tag: '체중·뱃살 고민', group: 'body' },
-    morning: { tag: '아침 피로', group: 'energy' },
-    drowsy: { tag: '식후 식곤증', group: 'sleep' },
-    irregular: { tag: '불규칙한 식사', group: 'meal' },
-    water: { tag: '물 섭취 부족', group: 'water' },
-    night: { tag: '야식·식단 고민', group: 'meal' },
-    digest: { tag: '소화·변비', group: 'meal' },
-    puffy: { tag: '자주 붓기', group: 'water' },
-    active: { tag: '활동량 부족', group: 'body' },
-    giveup: { tag: '혼자 포기·요요', group: 'habit' }
-  };
-  var GROUPS = {
-    energy: { label: '기운·회복', tip: '아침·저녁 영양 챙기고, 잠자는 시간을 30분 앞당겨 보세요.' },
-    meal: { label: '식사·소화', tip: '식사 시간은 규칙적으로, 야식 생각 날 땐 양치부터 해보세요.' },
-    sleep: { label: '수면·집중', tip: '잠들기 전 화면은 멀리, 점심 먹고 10분이라도 걸어 식곤증을 깨워요.' },
-    water: { label: '수분·순환', tip: '물을 자주 마시고 가벼운 걷기로 순환을 깨워요.' },
-    body: { label: '활동·체중', tip: '틈틈이 일어나 걷고, 주말엔 가볍게 몸을 움직여요.' },
-    habit: { label: '지속·루틴', tip: '혼자 버티기보다 작게 시작해 매일 같이 체크해요.' }
-  };
-  var DIAG_LEVELS = {
-    0: { badge: '아직 체크 전', title: '아직 체크한 항목이 없어요.', text: '내 얘기 같은 항목을 눌러주세요.' },
-    1: { badge: '가벼운 신호', title: '작은 습관만 바꿔도 충분해요.', text: '물 한 잔, 식사 시간 맞추기부터 가볍게 시작해요.' },
-    2: { badge: '루틴 점검', title: '하루 루틴을 같이 살펴봐요.', text: '식습관·수분·활동 중 무너진 부분부터 하나씩 고쳐요.' },
-    3: { badge: '같이 맞춰봐요', title: '혼자 버티기엔 벅찬 단계예요.', text: '굶지 말고 하루에 맞게 식사·수분·활동 루틴을 같이 짜요.' }
-  };
+  /* Q1~Q16 문진 정의 */
+  var QUESTIONS = [
+    { id: 'q1', num: 1, label: '키', type: 'number', unit: 'cm' },
+    { id: 'q2', num: 2, label: '연령대', type: 'single' },
+    { id: 'q3', num: 3, label: '현재 체중', type: 'number', unit: 'kg' },
+    { id: 'q4', num: 4, label: '목표 체중', type: 'number', unit: 'kg' },
+    { id: 'q5', num: 5, label: '체중 변화', type: 'single' },
+    { id: 'q6', num: 6, label: '식사 패턴', type: 'single' },
+    { id: 'q7', num: 7, label: '수면 시간', type: 'single' },
+    { id: 'q8', num: 8, label: '운동 습관', type: 'single' },
+    { id: 'q9', num: 9, label: '다이어트 경험', type: 'multi' },
+    { id: 'q10', num: 10, label: '어려웠던 점', type: 'multi' },
+    { id: 'q11', num: 11, label: '진단 질환', type: 'multi' },
+    { id: 'q12', num: 12, label: '복용 약', type: 'single' },
+    { id: 'q13', num: 13, label: '알레르기', type: 'multi' },
+    { id: 'q14', num: 14, label: '임신·수유', type: 'single' },
+    { id: 'q15', num: 15, label: '변비', type: 'single' },
+    { id: 'q16', num: 16, label: '고민', type: 'multi' }
+  ];
+  var QUESTION_BY_ID = {};
+  QUESTIONS.forEach(function (q) { QUESTION_BY_ID[q.id] = q; });
 
-  /* 체크 상태로 '체크 결과 한마디'를 계산한다 (진단 카드·신청서 미리보기·완료 요약·복사 내용 공용) */
-  function computeCheckResult(items) {
-    var list = items || [];
-    var count = list.length;
-    var level = count === 0 ? 0 : (count <= 3 ? 1 : (count <= 6 ? 2 : 3));
-    var d = DIAG_LEVELS[level];
-    if (count === 0) {
-      return { level: 0, badge: d.badge, title: d.title, focus: '', group: null, summary: d.title };
+  /* 현재 문진 답변: { q1: '162', q2: '20대', q9: ['혼자 해봤다'], ... } */
+  var answers = {};
+
+  function answerTextOf(q, a) {
+    var src = a || answers;
+    var v = src ? src[q.id] : undefined;
+    if (q.type === 'number') {
+      var t = typeof v === 'string' ? v.trim() : '';
+      return t ? t + q.unit : '';
     }
-    var groupCounts = {};
-    list.forEach(function (it) { groupCounts[it.group] = (groupCounts[it.group] || 0) + 1; });
-    var topGroup = null;
-    var topCount = -1;
-    Object.keys(groupCounts).forEach(function (g) {
-      if (groupCounts[g] > topCount) { topCount = groupCounts[g]; topGroup = g; }
-    });
-    var group = GROUPS[topGroup] || null;
-    var focus = group ? ('먼저 챙겨볼 포인트 · ' + group.label) : '';
-    return {
-      level: level,
-      badge: d.badge,
-      title: d.title,
-      focus: focus,
-      group: group,
-      summary: d.title + (focus ? ' · ' + focus : '')
-    };
+    if (q.type === 'single') return typeof v === 'string' ? v : '';
+    if (Array.isArray(v) && v.length) return v.join(', ');
+    return '';
   }
 
-  /* 저장된 신청서에 체크 결과 한마디가 없을 때(이전 저장분) 체크 항목 태그로 다시 계산한다 */
-  function checkResultFromTags(tags) {
+  function answerText(q) { return answerTextOf(q, answers); }
+
+  function getAnsweredList() {
+    var out = [];
+    QUESTIONS.forEach(function (q) {
+      var text = answerText(q);
+      if (text) out.push({ q: q, text: text, line: 'Q' + q.num + ' ' + q.label + ': ' + text });
+    });
+    return out;
+  }
+
+  function checksSummaryText(app) {
+    var a = app || {};
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    return checks.length ? checks.join(' / ') : '답한 문항 없어요';
+  }
+
+  function numValue(v) {
+    var n = parseFloat(v);
+    return (isFinite(n) && n > 0) ? n : null;
+  }
+  function trimNum(n) {
+    return String(Math.round(n * 10) / 10);
+  }
+  function withIeyo(word) {
+    var s = String(word || '');
+    if (!s) return '';
+    var c = s.charCodeAt(s.length - 1);
+    if (c < 0xAC00 || c > 0xD7A3) return s + '예요';
+    return s + ((((c - 0xAC00) % 28) !== 0) ? '이에요' : '예요');
+  }
+
+  /* 문진 답변으로 '체크 결과 한마디'를 계산한다 (진단 카드·신청서 미리보기·완료 요약·복사 내용 공용) */
+  function computeCheckResult(ans) {
+    var a = ans || answers || {};
     var list = [];
-    (Array.isArray(tags) ? tags : []).forEach(function (tag) {
-      var ids = Object.keys(CHECK_META);
-      for (var i = 0; i < ids.length; i++) {
-        if (CHECK_META[ids[i]].tag === tag) {
-          list.push({ id: ids[i], tag: tag, group: CHECK_META[ids[i]].group });
-          break;
+    QUESTIONS.forEach(function (q) {
+      var text = answerTextOf(q, a);
+      if (text) list.push({ q: q, text: text });
+    });
+    var count = list.length;
+
+    if (count === 0) {
+      return {
+        level: 0,
+        badge: '아직 답 전',
+        title: '아직 답한 문항이 없어요.',
+        text: '위 문진에서 내 얘기 같은 항목을 눌러주세요.',
+        focus: '',
+        summary: '아직 답한 문항이 없어요.'
+      };
+    }
+
+    var cur = numValue(a.q3);
+    var goal = numValue(a.q4);
+    var diff = (cur && goal) ? Math.round((cur - goal) * 10) / 10 : null;
+    var skipConcernInSummary = false;
+
+    /* 제목: 감량·증량 목표 */
+    var title;
+    if (cur && goal) {
+      if (diff > 0) title = '현재 ' + trimNum(cur) + 'kg에서 목표 ' + trimNum(goal) + 'kg까지, ' + trimNum(diff) + 'kg 감량이 목표예요.';
+      else if (diff < 0) title = '현재 ' + trimNum(cur) + 'kg에서 목표 ' + trimNum(goal) + 'kg까지, ' + trimNum(-diff) + 'kg 증량이 목표예요.';
+      else title = '현재 체중 ' + trimNum(cur) + 'kg을 그대로 지키는 게 목표예요.';
+    } else if (cur) {
+      title = '현재 체중은 ' + trimNum(cur) + 'kg이에요.';
+    } else if (goal) {
+      title = '목표 체중은 ' + trimNum(goal) + 'kg이에요.';
+    } else if (Array.isArray(a.q16) && a.q16.length) {
+      title = '요즘 가장 고민되는 건 ' + withIeyo(a.q16.join(', ')) + '.';
+      skipConcernInSummary = true;
+    } else {
+      title = '문진 ' + count + '개 문항에 답해주셨어요.';
+    }
+
+    /* 식사·수면·운동 리듬 */
+    var routine = [];
+    if (a.q6) routine.push('식사 ' + a.q6);
+    if (a.q7) routine.push('수면 ' + a.q7);
+    if (a.q8) routine.push('운동 ' + a.q8);
+
+    /* 질환·약·알레르기·임신/수유·변비 체크 */
+    var safety = [];
+    if (Array.isArray(a.q11) && a.q11.length) {
+      safety.push(a.q11.indexOf('없다') >= 0 ? '진단 질환 없음' : '진단 질환 ' + a.q11.join(', '));
+    }
+    if (a.q12) safety.push(a.q12 === '있다' ? '복용 중인 약 있음' : '복용 약 없음');
+    if (Array.isArray(a.q13) && a.q13.length) {
+      safety.push(a.q13.indexOf('없다') >= 0 ? '알레르기 없음' : '알레르기 ' + a.q13.join(', '));
+    }
+    if (a.q14) safety.push(a.q14 === '해당 없음' ? '임신·수유 해당 없음' : a.q14);
+    if (a.q15) safety.push(a.q15 === '없다' ? '변비 없음' : (a.q15 === '가끔 있다' ? '변비 가끔 있음' : '변비 자주 있음'));
+
+    var textParts = [];
+    if (routine.length) textParts.push(routine.join(' · ') + '.');
+    if (safety.length) textParts.push(safety.join(' · ') + '.');
+    var concernBits = [];
+    if (Array.isArray(a.q10) && a.q10.length) concernBits.push('어려웠던 점 · ' + a.q10.join(', '));
+    if (Array.isArray(a.q16) && a.q16.length) concernBits.push('요즘 고민 · ' + a.q16.join(', '));
+    if (concernBits.length) textParts.push(concernBits.join(' / ') + '.');
+    var text = textParts.join(' ');
+    if (!text) text = '남은 문항을 답하면 상담 때 더 맞춰서 안내드릴 수 있어요.';
+
+    /* 먼저 챙겨볼 포인트 (안전 항목 → 생활 습관 순) */
+    var safetyNotes = [];
+    if (a.q14 === '임신 중' || a.q14 === '수유 중') safetyNotes.push(a.q14);
+    if (Array.isArray(a.q11) && a.q11.length && a.q11.indexOf('없다') < 0) safetyNotes.push('진단 질환 ' + a.q11.join(', '));
+    if (a.q12 === '있다') safetyNotes.push('복용 중인 약 있음');
+    if (Array.isArray(a.q13) && a.q13.length && a.q13.indexOf('없다') < 0) safetyNotes.push('알레르기 ' + a.q13.join(', '));
+
+    var focusLabel = '먼저 챙겨볼 포인트';
+    var focusText = '';
+    if (safetyNotes.length) {
+      focusLabel = '상담 때 꼭 확인';
+      focusText = safetyNotes.join(' / ');
+    } else {
+      var tips = [];
+      if (a.q6 === '야식이 많다') tips.push('야식 줄이기');
+      if (a.q6 === '하루 1끼 또는 불규칙하다') tips.push('식사 시간 맞추기');
+      if (a.q7 === '5시간 이하') tips.push('잠자는 시간 30분 늘리기');
+      if (a.q7 === '불규칙하다') tips.push('잠자는 시간 맞추기');
+      if (a.q8 === '거의 하지 않는다') tips.push('점심 먹고 10분 걷기');
+      if (a.q15 === '자주 있다') tips.push('물과 채소로 장 활동 챙기기');
+      if (Array.isArray(a.q10)) {
+        if (a.q10.indexOf('혼자 하다 포기') >= 0) tips.push('같이 매일 체크하기');
+        if (a.q10.indexOf('요요') >= 0) tips.push('요요 없이 지키는 루틴 만들기');
+      }
+      if (Array.isArray(a.q16) && a.q16.indexOf('붓기') >= 0) tips.push('물 자주 마시기');
+      if (!tips.length) {
+        if (a.q6 === '하루 3끼 규칙적으로 먹는다' || a.q7 === '6~7시간' || a.q7 === '8시간 이상' || a.q8 === '주 3회 이상' || a.q8 === '매일 운동한다') {
+          tips.push('지금 좋은 습관 그대로 이어가기');
         }
       }
-    });
-    return computeCheckResult(list);
+      focusText = tips.slice(0, 2).join(' · ');
+    }
+    var focus = focusText ? (focusLabel + ' · ' + focusText) : '';
+
+    /* 신청서·시트에 담는 한 줄 요약 */
+    var summaryParts = [title];
+    if (routine.length) summaryParts.push(routine.join(' · '));
+    if (safety.length) summaryParts.push(safety.join(' · '));
+    if (Array.isArray(a.q16) && a.q16.length && !skipConcernInSummary) summaryParts.push('고민 ' + a.q16.join(', '));
+    if (focusText && !safetyNotes.length) summaryParts.push(focusLabel + ': ' + focusText);
+    var summary = summaryParts.join(' / ');
+
+    var level = count >= QUESTIONS.length ? 3 : (count >= 8 ? 2 : 1);
+    var badge = count >= QUESTIONS.length ? '문진 완료' : (count >= 8 ? '거의 다 왔어요' : '답하는 중');
+
+    return { level: level, badge: badge, title: title, text: text, focus: focus, summary: summary };
   }
 
   function applicationCheckResult(a) {
     var x = a || {};
     if (typeof x.checkResult === 'string' && x.checkResult) return x.checkResult;
-    return checkResultFromTags(x.checks).summary;
+    return computeCheckResult(x.answers || {}).summary;
   }
 
   var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
   /* ---------- 요소 ---------- */
-  var checkItems = Array.prototype.slice.call(document.querySelectorAll('.check-item'));
+  var qCards = Array.prototype.slice.call(document.querySelectorAll('.q-card'));
+  var qChips = Array.prototype.slice.call(document.querySelectorAll('.q-chip'));
+  var qInputs = Array.prototype.slice.call(document.querySelectorAll('.q-input'));
   var checkCountEl = document.getElementById('checkCount');
   var checkProgress = document.getElementById('checkProgress');
   var diagCard = document.getElementById('diagCard');
@@ -1594,7 +1864,6 @@ h1 {
 
   function buildApplicationPayload(app) {
     var a = app || {};
-    var checks = Array.isArray(a.checks) ? a.checks : [];
     return {
       access_key: WEB3FORMS_ACCESS_KEY,
       subject: '[소현코치 다이어트 상담] ' + (a.name || '') + '님의 1:1 무료 상담 신청',
@@ -1603,7 +1872,7 @@ h1 {
       '연락처': a.contact || '',
       '고르신_프로그램': a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요',
       '원하는_방향': a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요',
-      '체크한_항목': checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요',
+      '체크한_항목': checksSummaryText(a),
       '체크_결과_한마디': applicationCheckResult(a),
       '지금_컨디션': a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요',
       '신청_내용_전체': buildApplicationText(a)
@@ -1641,13 +1910,12 @@ h1 {
 
   function buildGoogleFormBody(app) {
     var a = app || {};
-    var checks = Array.isArray(a.checks) ? a.checks : [];
     var params = new URLSearchParams();
     params.append(GOOGLE_FORM_ENTRY.name, a.name || '');
     params.append(GOOGLE_FORM_ENTRY.contact, a.contact || '');
     params.append(GOOGLE_FORM_ENTRY.program, a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요');
     params.append(GOOGLE_FORM_ENTRY.goal, a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요');
-    params.append(GOOGLE_FORM_ENTRY.checks, checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요');
+    params.append(GOOGLE_FORM_ENTRY.checks, checksSummaryText(a));
     params.append(GOOGLE_FORM_ENTRY.checkResult, applicationCheckResult(a));
     params.append(GOOGLE_FORM_ENTRY.condition, a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요');
     return params;
@@ -1733,76 +2001,100 @@ h1 {
   var lastApp = null;
   var reapplyNeeded = false;
 
-  /* ---------- 체크리스트 + 자가진단 ---------- */
-  function getCheckedItems() {
-    var out = [];
-    for (var i = 0; i < checkItems.length; i++) {
-      var btn = checkItems[i];
-      if (btn.getAttribute('aria-pressed') === 'true') {
-        var id = btn.getAttribute('data-check');
-        var meta = CHECK_META[id];
-        if (meta) out.push({ id: id, tag: meta.tag, group: meta.group });
-      }
-    }
+  /* ---------- 문진(Q1~Q16) + 자가진단 ---------- */
+  function sanitizeNumber(raw) {
+    var s = String(raw || '').replace(/[^0-9.]/g, '');
+    var parts = s.split('.');
+    var out = parts[0].slice(0, 3);
+    if (parts.length > 1) out += '.' + parts.slice(1).join('').slice(0, 1);
+    if (out.charAt(0) === '.') out = '0' + out;
     return out;
   }
 
-  function updateChecklistDisplay() {
-    var items = getCheckedItems();
-    var count = items.length;
-    var total = checkItems.length;
+  function persistAnswer(qid) {
+    var key = K.answer(qid);
+    var v = answers[qid];
+    if (v === undefined || v === '' || (Array.isArray(v) && v.length === 0)) {
+      delete answers[qid];
+      drop(key);
+    } else if (Array.isArray(v)) {
+      store(key, JSON.stringify(v));
+    } else {
+      store(key, v);
+    }
+  }
 
-    if (checkCountEl) checkCountEl.textContent = count + ' / ' + total + '개';
+  /* 답변 상태를 카드(입력칸·칩)에 그대로 반영한다 */
+  function syncQuestionDom() {
+    qCards.forEach(function (card) {
+      var qid = card.getAttribute('data-q');
+      var q = QUESTION_BY_ID[qid];
+      if (!q) return;
+      if (q.type === 'number') {
+        var input = card.querySelector('.q-input');
+        var v = answers[qid] || '';
+        if (input && input.value !== v) input.value = v;
+      } else {
+        var sel = answers[qid];
+        var chips = card.querySelectorAll('.q-chip');
+        Array.prototype.forEach.call(chips, function (chip) {
+          var val = chip.getAttribute('data-value');
+          var on = q.type === 'single' ? sel === val : (Array.isArray(sel) && sel.indexOf(val) >= 0);
+          chip.setAttribute('aria-pressed', on ? 'true' : 'false');
+          chip.classList.toggle('selected', on);
+        });
+      }
+    });
+  }
+
+  function updateQuestionnaireDisplay() {
+    var items = getAnsweredList();
+    var count = items.length;
+    var total = QUESTIONS.length;
+
+    if (checkCountEl) checkCountEl.textContent = count + ' / ' + total;
     if (checkProgress) checkProgress.style.width = (total ? Math.round(count / total * 100) : 0) + '%';
 
-    var res = computeCheckResult(items);
-    var d = DIAG_LEVELS[res.level];
+    var res = computeCheckResult(answers);
     if (diagCard) {
       diagCard.classList.remove('level-0', 'level-1', 'level-2', 'level-3');
       diagCard.classList.add('level-' + res.level);
     }
-    if (diagBadge) diagBadge.textContent = d.badge;
-    if (diagTitle) diagTitle.textContent = d.title;
-
-    if (count === 0) {
-      if (diagText) diagText.textContent = d.text;
-      if (diagFocus) { diagFocus.hidden = true; diagFocus.textContent = ''; }
-      if (diagTags) { diagTags.hidden = true; diagTags.innerHTML = ''; }
-    } else {
-      var group = res.group;
-      if (diagText) {
-        diagText.textContent = group ? group.tip : d.text;
-      }
-      if (diagFocus) {
-        diagFocus.textContent = res.focus;
-        diagFocus.hidden = !group;
-      }
-      if (diagTags) {
-        diagTags.innerHTML = '';
-        items.forEach(function (it) {
-          var chip = document.createElement('span');
-          chip.className = 'diag-tag';
-          chip.textContent = it.tag;
-          diagTags.appendChild(chip);
-        });
-        diagTags.hidden = false;
-      }
+    if (diagBadge) diagBadge.textContent = res.badge;
+    if (diagTitle) diagTitle.textContent = res.title;
+    if (diagText) diagText.textContent = res.text;
+    if (diagFocus) {
+      diagFocus.textContent = res.focus;
+      diagFocus.hidden = !res.focus;
+    }
+    if (diagTags) {
+      diagTags.innerHTML = '';
+      items.forEach(function (it) {
+        var chip = document.createElement('span');
+        chip.className = 'diag-tag';
+        chip.textContent = 'Q' + it.q.num + ' ' + it.q.label + ' ' + it.text;
+        diagTags.appendChild(chip);
+      });
+      diagTags.hidden = count === 0;
     }
 
     renderApplyChecks(items);
   }
 
-  /* 신청서 영역에 지금 체크한 항목을 그대로 보여준다 */
-  function renderApplyChecks(items) {
-    var list = items || getCheckedItems();
-    var count = list.length;
-    if (applyChecksResult) applyChecksResult.textContent = computeCheckResult(list).summary;
+  /* 신청서 영역에 지금 답한 문진 내용을 그대로 보여준다 */
+  function renderApplyChecks(list) {
+    var items = list || getAnsweredList();
+    var count = items.length;
+    if (applyChecksResult) applyChecksResult.textContent = computeCheckResult(answers).summary;
     if (applyChecksTags) {
       applyChecksTags.innerHTML = '';
-      list.forEach(function (it) {
+      items.forEach(function (it) {
         var chip = document.createElement('span');
         chip.className = 'apply-checks-tag';
-        chip.textContent = it.tag;
+        var key = document.createElement('b');
+        key.textContent = 'Q' + it.q.num + ' ' + it.q.label;
+        chip.appendChild(key);
+        chip.appendChild(document.createTextNode(' ' + it.text));
         applyChecksTags.appendChild(chip);
       });
       applyChecksTags.hidden = count === 0;
@@ -1810,15 +2102,15 @@ h1 {
     if (applyChecksEmpty) applyChecksEmpty.hidden = count > 0;
     if (applyChecksNote) {
       applyChecksNote.textContent = count
-        ? '이 ' + count + '개 항목이 신청서와 복사 내용에 그대로 담겨요.'
-        : '체크리스트에서 내 얘기 같은 항목을 누르면 여기에 담겨요.';
+        ? '답한 ' + count + '개 문항이 신청서와 복사 내용에 그대로 담겨요.'
+        : '문진에서 답하면 여기에 그대로 담겨요.';
     }
     if (formCheckNote) {
       formCheckNote.textContent = reapplyNeeded
-        ? '체크한 항목이 바뀌었어요. 바뀐 내용으로 신청서를 다시 남겨주세요.'
+        ? '답변이 바뀌었어요. 바뀐 내용으로 신청서를 다시 남겨주세요.'
         : (count === 0
-            ? '체크한 항목은 신청서에 함께 담겨요.'
-            : '위에서 체크한 ' + count + '개 항목도 이 신청서에 함께 담겨요.');
+            ? '답한 문진은 신청서에 함께 담겨요.'
+            : '위에서 답한 ' + count + '개 문항도 이 신청서에 함께 담겨요.');
     }
   }
 
@@ -1827,11 +2119,25 @@ h1 {
     applyChecks.hidden = !!(donePanel && !donePanel.hidden);
   }
 
+  function answersKey() {
+    return QUESTIONS.map(function (q) { return q.id + ':' + answerText(q); }).join('|');
+  }
+
+  function answersKeyOf(a) {
+    var ans = a && a.answers && typeof a.answers === 'object' ? a.answers : null;
+    if (!ans) return Array.isArray(a && a.checks) ? a.checks.join('|') : '';
+    return QUESTIONS.map(function (q) {
+      var v = ans[q.id];
+      if (Array.isArray(v)) return q.id + ':' + v.join(', ');
+      return q.id + ':' + (v || '');
+    }).join('|');
+  }
+
   function currentApplicationKey() {
     return JSON.stringify({
       program: currentProgram || '',
       goal: currentGoal || '',
-      checks: getCheckedItems().map(function (it) { return it.tag; }),
+      answers: answersKey(),
       satisfaction: currentScore || null
     });
   }
@@ -1841,7 +2147,7 @@ h1 {
     return JSON.stringify({
       program: x.program || '',
       goal: x.goal || '',
-      checks: Array.isArray(x.checks) ? x.checks : [],
+      answers: answersKeyOf(x),
       satisfaction: x.satisfaction || null
     });
   }
@@ -1851,14 +2157,14 @@ h1 {
     return applicationKeyOf(lastApp) !== currentApplicationKey();
   }
 
-  /* 이미 신청서를 냈더라도 체크 항목이 바뀌었으면, 바뀐 내용으로 다시 신청할 수 있게 폼을 연다 */
+  /* 이미 신청서를 냈더라도 답변이 바뀌었으면, 바뀐 내용으로 다시 신청할 수 있게 폼을 연다 */
   function openFormView(reapply) {
     reapplyNeeded = !!reapply;
     if (donePanel) donePanel.hidden = true;
     if (form) form.hidden = false;
     setCopyStatus('', false);
     if (copyFallback) { copyFallback.value = ''; copyFallback.hidden = true; }
-    renderApplyChecks(getCheckedItems());
+    renderApplyChecks(getAnsweredList());
     syncApplyChecksVisibility();
   }
 
@@ -1868,14 +2174,53 @@ h1 {
     }
   }
 
-  checkItems.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var next = btn.getAttribute('aria-pressed') !== 'true';
-      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      btn.classList.toggle('checked', next);
-      var id = btn.getAttribute('data-check');
-      if (next) store(K.check(id), '1'); else drop(K.check(id));
-      updateChecklistDisplay();
+  qChips.forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      var card = chip.closest ? chip.closest('.q-card') : null;
+      if (!card) return;
+      var qid = card.getAttribute('data-q');
+      var q = QUESTION_BY_ID[qid];
+      if (!q) return;
+      var value = chip.getAttribute('data-value');
+      var exclusive = chip.getAttribute('data-exclusive') === 'true';
+
+      if (q.type === 'single') {
+        answers[qid] = (answers[qid] === value) ? '' : value;
+      } else {
+        var arr = Array.isArray(answers[qid]) ? answers[qid].slice() : [];
+        if (exclusive) {
+          arr = (arr.indexOf(value) >= 0) ? [] : [value];
+        } else {
+          var exclusiveValues = [];
+          Array.prototype.forEach.call(card.querySelectorAll('.q-chip[data-exclusive="true"]'), function (c) {
+            exclusiveValues.push(c.getAttribute('data-value'));
+          });
+          var wasOn = arr.indexOf(value) >= 0;
+          arr = arr.filter(function (v) {
+            return v !== value && exclusiveValues.indexOf(v) < 0;
+          });
+          if (!wasOn) arr.push(value);
+        }
+        answers[qid] = arr;
+      }
+
+      persistAnswer(qid);
+      syncQuestionDom();
+      updateQuestionnaireDisplay();
+      handleSelectionChange();
+    });
+  });
+
+  qInputs.forEach(function (input) {
+    input.addEventListener('input', function () {
+      var card = input.closest ? input.closest('.q-card') : null;
+      var qid = card ? card.getAttribute('data-q') : '';
+      if (!qid || !QUESTION_BY_ID[qid]) return;
+      var clean = sanitizeNumber(input.value);
+      if (input.value !== clean) input.value = clean;
+      answers[qid] = clean;
+      persistAnswer(qid);
+      updateQuestionnaireDisplay();
       handleSelectionChange();
     });
   });
@@ -1885,7 +2230,7 @@ h1 {
       if (donePanel && !donePanel.hidden) {
         openFormView(isApplicationStale());
       } else {
-        renderApplyChecks(getCheckedItems());
+        renderApplyChecks(getAnsweredList());
       }
     });
   }
@@ -1999,7 +2344,12 @@ h1 {
   }
 
   function collectApp() {
-    var items = getCheckedItems();
+    var items = getAnsweredList();
+    var snapshot = {};
+    QUESTIONS.forEach(function (q) {
+      if (answers[q.id] === undefined) return;
+      snapshot[q.id] = Array.isArray(answers[q.id]) ? answers[q.id].slice() : answers[q.id];
+    });
     return {
       name: nameInput ? nameInput.value.trim() : '',
       contact: contactInput ? contactInput.value.trim() : '',
@@ -2007,8 +2357,9 @@ h1 {
       programLabel: currentProgram ? programLabel(currentProgram) : '',
       goal: currentGoal || '',
       goalLabel: currentGoal ? GOALS[currentGoal] : '',
-      checks: items.map(function (it) { return it.tag; }),
-      checkResult: computeCheckResult(items).summary,
+      checks: items.map(function (it) { return it.line; }),
+      answers: snapshot,
+      checkResult: computeCheckResult(answers).summary,
       checkCount: items.length,
       satisfaction: currentScore || null,
       at: new Date().toISOString()
@@ -2028,17 +2379,14 @@ h1 {
     if (sumGoal) {
       sumGoal.textContent = a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요';
     }
-    var checks = Array.isArray(a.checks) ? a.checks : [];
-    if (sumChecks) {
-      sumChecks.textContent = checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요';
-    }
+    if (sumChecks) sumChecks.textContent = checksSummaryText(a);
     if (sumResult) sumResult.textContent = applicationCheckResult(a);
     if (sumScore) sumScore.textContent = a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요';
 
     if (form) form.hidden = true;
     if (donePanel) donePanel.hidden = false;
     reapplyNeeded = false;
-    renderApplyChecks(getCheckedItems());
+    renderApplyChecks(getAnsweredList());
     syncApplyChecksVisibility();
 
     if (focus) {
@@ -2131,7 +2479,7 @@ h1 {
       reapplyNeeded = false;
       if (donePanel) donePanel.hidden = true;
       if (form) form.hidden = false;
-      renderApplyChecks(getCheckedItems());
+      renderApplyChecks(getAnsweredList());
       syncApplyChecksVisibility();
 
       try { if (nameInput) nameInput.focus({ preventScroll: true }); } catch (e) { try { if (nameInput) nameInput.focus(); } catch (e2) {} }
@@ -2155,7 +2503,6 @@ h1 {
     if (!a) {
       try { a = collectApp(); } catch (e) { a = {}; }
     }
-    var checks = Array.isArray(a.checks) ? a.checks : [];
     var program = a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요';
     var goal = a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요';
     var lines = [
@@ -2164,7 +2511,7 @@ h1 {
       '· 원하는 방향: ' + goal,
       '· 이름: ' + (a.name || '—'),
       '· 연락처: ' + (a.contact || '—'),
-      '· 체크한 항목: ' + (checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요'),
+      '· 체크한 항목 (Q1~Q16): ' + checksSummaryText(a),
       '· 체크 결과 한마디: ' + applicationCheckResult(a),
       '· 지금 컨디션 만족도: ' + (a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요')
     ];
@@ -2252,14 +2599,22 @@ h1 {
   });
 
   /* ---------- 저장해 둔 값 불러오기 (여기서는 아무것도 쓰지 않는다) ---------- */
-  checkItems.forEach(function (btn) {
-    var id = btn.getAttribute('data-check');
-    if (read(K.check(id)) === '1') {
-      btn.setAttribute('aria-pressed', 'true');
-      btn.classList.add('checked');
+  QUESTIONS.forEach(function (q) {
+    var raw = read(K.answer(q.id));
+    if (raw === null) return;
+    if (q.type === 'multi') {
+      try {
+        var arr = JSON.parse(raw);
+        if (Array.isArray(arr)) answers[q.id] = arr.map(String);
+      } catch (e) {}
+    } else if (q.type === 'number') {
+      answers[q.id] = sanitizeNumber(raw);
+    } else {
+      answers[q.id] = raw;
     }
   });
-  updateChecklistDisplay();
+  syncQuestionDom();
+  updateQuestionnaireDisplay();
 
   var savedProgram = read(K.program);
   setProgram(savedProgram && PROGRAMS[savedProgram] ? savedProgram : '', false);
