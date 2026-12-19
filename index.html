@@ -45,6 +45,7 @@
   --kakao-border: #DCC400;
   --kakao-shadow: 0 10px 22px rgba(196, 168, 0, .26);
   --error: #B3261E;
+  --error-soft: #FDECEA;
   --focus: #1E5F8A;
   --input-bg: #FFFFFF;
   --bar-bg: rgba(255, 255, 255, .88);
@@ -89,6 +90,7 @@
     --kakao-border: #FEE500;
     --kakao-shadow: 0 10px 22px rgba(0, 0, 0, .35);
     --error: #FFB4A8;
+    --error-soft: #3A2020;
     --focus: #9AD3F2;
     --input-bg: #102230;
     --bar-bg: rgba(13, 26, 38, .88);
@@ -772,6 +774,18 @@ h1 {
 }
 .submit-btn:active { transform: scale(.99); }
 .submit-btn .icon { stroke-width: 2.4; }
+.submit-btn:disabled { opacity: .7; cursor: progress; box-shadow: none; transform: none; }
+.send-error {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1.5px solid var(--error);
+  background: var(--error-soft);
+  color: var(--error);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.55;
+  text-align: left;
+}
 .kakao-direct { display: grid; gap: 8px; margin-top: -6px; }
 .kakao-direct-note { font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; }
 .kakao-btn {
@@ -1238,7 +1252,7 @@ h1 {
     <section class="section narrow" id="apply" aria-labelledby="apply-title" tabindex="-1">
       <div class="section-head center">
         <h2 id="apply-title">1:1 무료 상담 신청</h2>
-        <p class="section-desc">이름과 연락처만 남겨주세요. (아직 초안이라 실제 전송은 안 돼요.)</p>
+        <p class="section-desc">이름과 연락처만 남기면 소현코치에게 바로 전달돼요.</p>
       </div>
       <div class="apply-card">
         <div class="apply-checks" id="applyChecks" aria-live="polite">
@@ -1312,6 +1326,8 @@ h1 {
             <svg class="icon" aria-hidden="true"><use href="#i-arrow"></use></svg>
           </button>
 
+          <p class="send-error" id="sendError" role="alert" hidden>앗, 전송이 잘 안 됐어요. 잠시 후 다시 눌러주세요. 계속 안 되면 아래 카카오톡으로 바로 보내 주세요.</p>
+
           <div class="kakao-direct">
             <p class="kakao-direct-note">신청서 없이 카톡으로 바로 물어보셔도 돼요.</p>
             <a class="kakao-btn" href="https://open.kakao.com/o/sjE0A11i" target="_blank" rel="noopener noreferrer">💬 카카오톡으로 바로 상담하기</a>
@@ -1320,8 +1336,8 @@ h1 {
 
         <div class="done" id="donePanel" hidden>
           <div class="done-icon" aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></div>
-          <h3 id="doneTitle" tabindex="-1">신청서 잘 정리했어요!</h3>
-          <p class="done-sub">영업일 기준 2~3일 안에 남겨주신 곳으로 연락드려요.</p>
+          <h3 id="doneTitle" tabindex="-1">신청이 접수됐어요!</h3>
+          <p class="done-sub">소현코치에게 바로 전달했어요. 영업일 기준 2~3일 안에 남겨주신 곳으로 연락드려요.</p>
           <dl class="done-summary">
             <div><dt>이름</dt><dd id="sumName">—</dd></div>
             <div><dt>연락처</dt><dd id="sumContact">—</dd></div>
@@ -1340,7 +1356,7 @@ h1 {
           </div>
           <p class="copy-status" id="copyStatus" role="status" aria-live="polite" hidden></p>
           <textarea class="copy-fallback" id="copyFallback" readonly hidden aria-label="복사할 신청 내용"></textarea>
-          <p class="done-draft">지금은 초안이라 자동으로 전송되지는 않아요. 복사한 내용을 오픈채팅에 붙여넣어 보내주세요.</p>
+          <p class="done-draft">더 빠른 상담을 원하시면 카카오톡 오픈채팅으로도 바로 얘기 나눌 수 있어요.</p>
           <button type="button" class="again-btn" id="againBtn">
             <svg class="icon" aria-hidden="true"><use href="#i-reset"></use></svg>
             <span>다시 작성하기</span>
@@ -1400,7 +1416,7 @@ h1 {
 
 <footer class="wrap foot">
   <p class="foot-brand">소현코치의 건강한 변화 · 작업치료사의 건강 루틴</p>
-  <p class="foot-note">초안 단계예요 · 계속 다듬고 있어요.</p>
+  <p class="foot-note">인스타그램 @healthy_by.ot</p>
 </footer>
 
 <script>
@@ -1563,6 +1579,77 @@ h1 {
   var copyBtn = document.getElementById('copyBtn');
   var copyStatus = document.getElementById('copyStatus');
   var copyFallback = document.getElementById('copyFallback');
+  var submitBtn = form ? form.querySelector('.submit-btn') : null;
+  var submitBtnLabel = submitBtn ? submitBtn.querySelector('span') : null;
+  var sendError = document.getElementById('sendError');
+  var SUBMIT_IDLE_TEXT = submitBtnLabel ? submitBtnLabel.textContent : '상담 신청 남기기';
+  var sending = false;
+
+  /* ---------- Web3Forms 이메일 자동 전송 ---------- */
+  var WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
+  var WEB3FORMS_ACCESS_KEY = '857852a1-7f6c-402f-aa9d-eb31099d95bb';
+  var WEB3FORMS_FROM_NAME = '소현코치의 건강한 변화';
+  var SEND_ERROR_TEXT = '앗, 전송이 잘 안 됐어요. 잠시 후 다시 눌러주세요. 계속 안 되면 아래 카카오톡으로 바로 보내 주세요.';
+
+  function buildApplicationPayload(app) {
+    var a = app || {};
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    return {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: '[소현코치 다이어트 상담] ' + (a.name || '') + '님의 1:1 무료 상담 신청',
+      from_name: WEB3FORMS_FROM_NAME,
+      '이름': a.name || '',
+      '연락처': a.contact || '',
+      '고르신_프로그램': a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요',
+      '원하는_방향': a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요',
+      '체크한_항목': checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요',
+      '체크_결과_한마디': applicationCheckResult(a),
+      '지금_컨디션': a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요',
+      '신청_내용_전체': buildApplicationText(a)
+    };
+  }
+
+  function setSending(state) {
+    sending = state;
+    if (submitBtn) submitBtn.disabled = state;
+    if (submitBtnLabel) submitBtnLabel.textContent = state ? '전송 중이에요...' : SUBMIT_IDLE_TEXT;
+    if (form) {
+      if (state) form.setAttribute('aria-busy', 'true');
+      else form.removeAttribute('aria-busy');
+    }
+  }
+
+  function showSendError(message) {
+    if (!sendError) return;
+    sendError.textContent = message || SEND_ERROR_TEXT;
+    sendError.hidden = false;
+  }
+
+  function submitApplication(app) {
+    var payload = buildApplicationPayload(app);
+    var controller = null;
+    var timer = null;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if (typeof AbortController !== 'undefined') {
+      controller = new AbortController();
+      opts.signal = controller.signal;
+      timer = setTimeout(function () { try { controller.abort(); } catch (e) {} }, 15000);
+    }
+    return fetch(WEB3FORMS_ENDPOINT, opts).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        var ok = !!(res.ok && data && data.success);
+        return { ok: ok, success: ok, data: data || {} };
+      });
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      return { ok: false, success: false, data: {}, error: err };
+    });
+  }
 
   var faqBtns = Array.prototype.slice.call(document.querySelectorAll('.faq-q'));
   var scrollBtns = Array.prototype.slice.call(document.querySelectorAll('[data-scroll]'));
@@ -1916,12 +2003,22 @@ h1 {
         return;
       }
 
+      if (sending) return;
+      if (sendError) sendError.hidden = true;
       var app = collectApp();
-      store(K.name, name);
-      store(K.contact, contact);
-      store(K.submittedAt, app.at);
-      store(K.application, JSON.stringify(app));
-      showDone(app, true);
+      setSending(true);
+      submitApplication(app).then(function (result) {
+        setSending(false);
+        if (result.success) {
+          store(K.name, name);
+          store(K.contact, contact);
+          store(K.submittedAt, app.at);
+          store(K.application, JSON.stringify(app));
+          showDone(app, true);
+        } else {
+          showSendError(SEND_ERROR_TEXT);
+        }
+      });
     });
   }
 
@@ -1980,8 +2077,8 @@ h1 {
     copyStatus.classList.toggle('is-error', !!isError && !!message);
   }
 
-  function buildApplicationText() {
-    var a = lastApp;
+  function buildApplicationText(appOverride) {
+    var a = appOverride || lastApp;
     if (!a) {
       try { a = collectApp(); } catch (e) { a = {}; }
     }
