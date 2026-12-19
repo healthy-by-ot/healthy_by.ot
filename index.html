@@ -46,6 +46,9 @@
   --kakao-shadow: 0 10px 22px rgba(196, 168, 0, .26);
   --error: #B3261E;
   --error-soft: #FDECEA;
+  --warn-soft: #FFF3DC;
+  --warn-ink: #7A5200;
+  --warn-border: #EBCB8E;
   --focus: #1E5F8A;
   --input-bg: #FFFFFF;
   --bar-bg: rgba(255, 255, 255, .88);
@@ -91,6 +94,9 @@
     --kakao-shadow: 0 10px 22px rgba(0, 0, 0, .35);
     --error: #FFB4A8;
     --error-soft: #3A2020;
+    --warn-soft: #3B2F14;
+    --warn-ink: #FFD68A;
+    --warn-border: #6B5522;
     --focus: #9AD3F2;
     --input-bg: #102230;
     --bar-bg: rgba(13, 26, 38, .88);
@@ -620,6 +626,17 @@ h1 {
 .diag-card.level-3 .diag-badge { background: var(--brand-fill); color: var(--brand-fill-ink); }
 .diag-result-title { font-size: 16.5px; font-weight: 800; line-height: 1.4; letter-spacing: -.015em; color: var(--ink); }
 .diag-result-text { font-size: 14px; line-height: 1.68; color: var(--muted); }
+.diag-sub { font-size: 12.5px; font-weight: 800; line-height: 1.5; letter-spacing: -.005em; color: var(--teal-ink); }
+.diag-insights { display: grid; gap: 8px; font-size: 14px; line-height: 1.68; color: var(--muted); }
+.diag-insight {
+  display: grid;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.diag-insight-label { font-size: 11.5px; font-weight: 800; line-height: 1.4; letter-spacing: .01em; color: var(--brand-ink); }
+.diag-insight-text { font-size: 13.2px; font-weight: 600; line-height: 1.6; color: var(--ink-soft); }
 .diag-focus {
   padding: 10px 12px;
   border-radius: 12px;
@@ -628,6 +645,11 @@ h1 {
   font-size: 12.8px;
   font-weight: 700;
   line-height: 1.5;
+}
+.diag-focus.is-alert {
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  box-shadow: inset 0 0 0 1.5px var(--warn-border);
 }
 .diag-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .diag-tag {
@@ -1389,7 +1411,8 @@ h1 {
             <span class="diag-badge" id="diagBadge">아직 답 전</span>
           </div>
           <p class="diag-result-title" id="diagTitle">아직 답한 문항이 없어요.</p>
-          <p class="diag-result-text" id="diagText">위 문진에서 내 얘기 같은 항목을 눌러주세요.</p>
+          <p class="diag-sub" id="diagSub" hidden></p>
+          <div class="diag-insights" id="diagText">위 문진에서 내 얘기 같은 항목을 눌러주세요.</div>
           <p class="diag-focus" id="diagFocus" hidden></p>
           <div class="diag-tags" id="diagTags" hidden></div>
           <button type="button" class="btn-ghost btn-sm" id="diagApplyBtn" data-scroll="apply">이 결과로 상담 신청하기</button>
@@ -1691,108 +1714,195 @@ h1 {
         level: 0,
         badge: '아직 답 전',
         title: '아직 답한 문항이 없어요.',
+        sub: '',
+        insights: [],
         text: '위 문진에서 내 얘기 같은 항목을 눌러주세요.',
         focus: '',
+        focusAlert: false,
         summary: '아직 답한 문항이 없어요.'
       };
     }
 
+    var height = numValue(a.q1);
     var cur = numValue(a.q3);
     var goal = numValue(a.q4);
     var diff = (cur && goal) ? Math.round((cur - goal) * 10) / 10 : null;
-    var skipConcernInSummary = false;
+    var pct = (cur && diff != null) ? Math.round(Math.abs(diff) / cur * 100) : null;
 
-    /* 제목: 감량·증량 목표 */
-    var title;
-    if (cur && goal) {
-      if (diff > 0) title = '현재 ' + trimNum(cur) + 'kg에서 목표 ' + trimNum(goal) + 'kg까지, ' + trimNum(diff) + 'kg 감량이 목표예요.';
-      else if (diff < 0) title = '현재 ' + trimNum(cur) + 'kg에서 목표 ' + trimNum(goal) + 'kg까지, ' + trimNum(-diff) + 'kg 증량이 목표예요.';
-      else title = '현재 체중 ' + trimNum(cur) + 'kg을 그대로 지키는 게 목표예요.';
-    } else if (cur) {
-      title = '현재 체중은 ' + trimNum(cur) + 'kg이에요.';
-    } else if (goal) {
-      title = '목표 체중은 ' + trimNum(goal) + 'kg이에요.';
+    /* 1) 체격·감량 목표 해석 — BMI와 목표 폭을 부드러운 언어로 해석 */
+    var bmi = (height && cur) ? cur / Math.pow(height / 100, 2) : null;
+    var bmiClause = '';
+    var bmiNote = '';
+    if (bmi) {
+      var bmiLabel;
+      if (bmi < 18.5) {
+        bmiLabel = '저체중 구간';
+        bmiNote = '체중을 늘리기보다 체력·근육과 식사 리듬부터 챙기는 게 안전해요.';
+      } else if (bmi < 23) {
+        bmiLabel = '정상 범위';
+        bmiNote = '체중계 숫자보다 식사·활동 리듬을 다지는 데 집중해요.';
+      } else if (bmi < 25) {
+        bmiLabel = '과체중 구간';
+        bmiNote = '식사·활동 리듬을 다지면 충분히 관리할 수 있는 구간이에요.';
+      } else {
+        bmiLabel = '체중 관리가 필요한 구간';
+        bmiNote = '무리한 감량보다 식사·수면 리듬부터 안정적으로 잡아요.';
+      }
+      bmiClause = '현재 BMI ' + bmi.toFixed(1) + '(' + bmiLabel + ')';
+    }
+
+    var goalPart = '';
+    var paceText = '';
+    if (cur && goal && diff != null) {
+      if (diff > 0) {
+        goalPart = '목표 ' + trimNum(goal) + 'kg까지 -' + trimNum(diff) + 'kg' + (pct != null ? '(체중의 ' + pct + '%)' : '');
+        if (bmi && bmi < 18.5) paceText = '저체중 구간이라 감량보다 체력·근육을 먼저 채우는 게 안전해요.';
+        else if (diff >= 8 || diff / cur > 0.10) paceText = '단계별 감량과 근손실·요요 방지가 중요한 폭이에요.';
+        else if (diff <= 5) paceText = '단기 집중보다 체형·라인과 생활 리듬 교정이 핵심이에요.';
+        else paceText = '무리 없는 속도로 식사·활동 리듬을 바꾸면 충분히 도달할 수 있는 폭이에요.';
+      } else if (diff < 0) {
+        goalPart = '목표 ' + trimNum(goal) + 'kg까지 +' + trimNum(-diff) + 'kg' + (pct != null ? '(체중의 ' + pct + '%)' : '');
+        paceText = '증량은 서서히, 근육량과 식사 리듬을 함께 올리는 게 핵심이에요.';
+      } else {
+        goalPart = '현재 체중 ' + trimNum(cur) + 'kg 유지';
+        paceText = '체형과 생활 리듬을 다듬는 데 집중해요.';
+      }
+    }
+
+    var underweightLoss = !!(bmi && bmi < 18.5 && diff > 0);
+
+    var bodyText = '';
+    if (bmiClause && goalPart) {
+      bodyText = bmiClause + ' · ' + goalPart + ' — ' + paceText;
+    } else if (goalPart) {
+      bodyText = goalPart + ' — ' + paceText;
+    } else if (bmiClause) {
+      bodyText = bmiClause + ' — ' + bmiNote;
+    }
+
+    /* 2) 작업치료 관점의 생활 리듬·원인 분석 (OT Lens) */
+    var eatingIssue = (a.q6 === '야식이 많다' || a.q6 === '하루 1끼 또는 불규칙하다');
+    var sleepIssue = (a.q7 === '5시간 이하' || a.q7 === '불규칙하다');
+    var activityIssue = (a.q8 === '거의 하지 않는다');
+    var rhythmNotes = [];
+    if (eatingIssue) rhythmNotes.push('혈당 스파이크와 공복 보상 식욕을 잡는 식사 리듬·환경 세팅이 우선이에요.');
+    if (sleepIssue) rhythmNotes.push('수면 부족은 식욕 호르몬과 부종 회복을 방해해 수면 위생 정리가 먼저예요.');
+    if (activityIssue) rhythmNotes.push('무리한 고강도 운동 대신 일상 활동량을 단계적으로 올리는 루틴(그레이딩)부터 시작해야 해요.');
+
+    var hasConstipation = (a.q15 === '가끔 있다' || a.q15 === '자주 있다');
+    var hasSwelling = (Array.isArray(a.q16) && a.q16.indexOf('붓기') >= 0);
+    var hasYoYo = (Array.isArray(a.q10) && a.q10.indexOf('요요') >= 0);
+    var hasSoloGiveUp = (Array.isArray(a.q10) && a.q10.indexOf('혼자 하다 포기') >= 0);
+    var hasHospitalDiet = (Array.isArray(a.q9) && a.q9.some(function (v) { return String(v).indexOf('병원 다이어트') >= 0; }));
+    var hasPastDifficulty = (hasYoYo || hasSoloGiveUp || hasHospitalDiet);
+    var recoveryNotes = [];
+    if (hasConstipation || hasSwelling) {
+      recoveryNotes.push('수분·식이섬유·순환 루틴을 함께 잡아 붓기와 대사 효율을 끌어올릴 필요가 있어요.');
+    }
+    if (hasPastDifficulty) {
+      recoveryNotes.push('의지력 문제가 아니라 지속 가능한 일상 루틴 설계와 밀착 피드백이 필요한 케이스예요.');
+    }
+
+    /* 3) 안전 스크리닝 (Q11~Q14) */
+    var condList = Array.isArray(a.q11) ? a.q11.filter(function (v) { return v && v !== '없다'; }) : [];
+    var allergyList = Array.isArray(a.q13) ? a.q13.filter(function (v) { return v && v !== '없다'; }) : [];
+    var onMeds = (a.q12 === '있다');
+    var pregnant = (a.q14 === '임신 중' || a.q14 === '수유 중');
+    var safetyAnswered = !!(a.q11 || a.q12 || a.q13 || a.q14);
+    var safetyItems = [];
+    if (pregnant) safetyItems.push(a.q14);
+    if (condList.length) safetyItems.push('진단 질환(' + condList.join(', ') + ')');
+    if (onMeds) safetyItems.push('복용 중인 약');
+    if (allergyList.length) safetyItems.push('알레르기(' + allergyList.join(', ') + ')');
+    var safetyFlagged = safetyItems.length > 0;
+    var safetySummary = '';
+    var safetyFocus = '';
+    if (safetyFlagged) {
+      safetySummary = '[안전 우선 체크] ' + safetyItems.join(' · ') + ' 항목이 있어 성분·강도를 조절한 맞춤 설계가 필수입니다.';
+      safetyFocus = safetySummary;
+    } else if (safetyAnswered) {
+      safetySummary = '특별한 의학적 제한 사항 없이 루틴·영양 밸런스 중심으로 바로 시작 가능해요.';
+      safetyFocus = '안전 체크 · ' + safetySummary;
+    }
+
+    /* 진단 카드에 보여줄 2~3개 구조화 소견 */
+    var insights = [];
+    if (bodyText) insights.push({ key: 'body', label: '체격·목표', text: bodyText });
+    if (rhythmNotes.length) insights.push({ key: 'rhythm', label: '생활 리듬', text: rhythmNotes.join(' ') });
+    if (recoveryNotes.length) insights.push({ key: 'recovery', label: '지속·회복', text: recoveryNotes.join(' ') });
+    if (!insights.length) {
+      insights.push({ key: 'more', label: '문진 안내', text: '남은 문항을 답하면 BMI·감량 폭·생활 리듬까지 맞춘 소견을 드릴 수 있어요.' });
+    }
+
+    /* 코치 한마디 헤드라인 */
+    var headline = '';
+    if (safetyFlagged) {
+      headline = '먼저 안전을 챙기고, 내 몸에 맞는 강도로 시작해요.';
+    } else if (underweightLoss) {
+      headline = '저체중 구간이에요. 감량보다 체력·근육을 먼저 채워요.';
+    } else if (eatingIssue) {
+      headline = '식사 리듬부터 잡으면 ' + (diff > 0 ? '-' + trimNum(diff) + 'kg, ' : '') + '충분히 갈 수 있어요.';
+    } else if (sleepIssue) {
+      headline = '잠의 리듬부터 고치면, 몸이 가벼워지는 속도가 달라져요.';
+    } else if (activityIssue) {
+      headline = '오늘 10분 걷기부터, 몸의 리듬을 깨우는 게 먼저예요.';
+    } else if (hasPastDifficulty) {
+      headline = '의지력이 아니라 루틴과 피드백으로 가면 돼요.';
+    } else if (diff > 0) {
+      if (diff >= 8 || diff / cur > 0.10) headline = '현재 체격과 목표 폭을 보면, 무리 없이 갈 수 있는 계획이에요.';
+      else if (diff <= 5) headline = '단기 집중보다 체형·라인과 생활 리듬을 다지는 게 핵심이에요.';
+      else headline = '무리 없는 속도로 식사·활동 리듬을 바꾸면 충분히 도달할 수 있어요.';
+    } else if (diff < 0) {
+      headline = '근육과 식사 리듬을 함께 올리면, 목표까지 충분히 갈 수 있어요.';
+    } else if (hasSwelling || hasConstipation) {
+      headline = '순환 리듬부터 잡으면 몸이 한결 가벼워져요.';
     } else if (Array.isArray(a.q16) && a.q16.length) {
-      title = '요즘 가장 고민되는 건 ' + withIeyo(a.q16.join(', ')) + '.';
-      skipConcernInSummary = true;
+      headline = '요즘 고민인 ' + withIeyo(a.q16[0]) + '부터 하나씩 풀어가요.';
+    } else if (a.q6 === '하루 3끼 규칙적으로 먹는다' || a.q7 === '6~7시간' || a.q7 === '8시간 이상' || a.q8 === '주 3회 이상' || a.q8 === '매일 운동한다') {
+      headline = '지금 좋은 습관을 그대로 이어가면 돼요.';
     } else {
-      title = '문진 ' + count + '개 문항에 답해주셨어요.';
+      headline = '문진 답변이 더 모이면 소견이 더 정확해져요.';
     }
 
-    /* 식사·수면·운동 리듬 */
-    var routine = [];
-    if (a.q6) routine.push('식사 ' + a.q6);
-    if (a.q7) routine.push('수면 ' + a.q7);
-    if (a.q8) routine.push('운동 ' + a.q8);
+    /* 카드 상단 케이스 유형 (작업치료 관점) */
+    var caseType = '';
+    if (safetyFlagged) caseType = '안전 우선 맞춤 설계형';
+    else if (underweightLoss) caseType = '체중·근력 보강 우선형';
+    else if (eatingIssue && sleepIssue) caseType = '식사·수면 리듬 교정 우선형';
+    else if (eatingIssue) caseType = '식사 리듬·환경 세팅 우선형';
+    else if (sleepIssue) caseType = '수면 위생·회복 리듬 우선형';
+    else if (activityIssue) caseType = '일상 활동량 그레이딩 우선형';
+    else if (hasSwelling || hasConstipation) caseType = '순환·회복 루틴 우선형';
+    else if (hasPastDifficulty) caseType = '지속 루틴·피드백 설계형';
+    else if (diff < 0) caseType = '건강 증량·근육 보강형';
+    else if (diff === 0) caseType = '체형·리듬 다듬기형';
+    else if (a.q6 === '하루 3끼 규칙적으로 먹는다' || a.q7 === '6~7시간' || a.q7 === '8시간 이상' || a.q8 === '주 3회 이상' || a.q8 === '매일 운동한다') caseType = '현행 습관 유지형';
+    else if (count > 0) caseType = '기초 문진 진행형';
+    var sub = caseType ? '작업치료 관점 · ' + caseType : '';
 
-    /* 질환·약·알레르기·임신/수유·변비 체크 */
-    var safety = [];
-    if (Array.isArray(a.q11) && a.q11.length) {
-      safety.push(a.q11.indexOf('없다') >= 0 ? '진단 질환 없음' : '진단 질환 ' + a.q11.join(', '));
-    }
-    if (a.q12) safety.push(a.q12 === '있다' ? '복용 중인 약 있음' : '복용 약 없음');
-    if (Array.isArray(a.q13) && a.q13.length) {
-      safety.push(a.q13.indexOf('없다') >= 0 ? '알레르기 없음' : '알레르기 ' + a.q13.join(', '));
-    }
-    if (a.q14) safety.push(a.q14 === '해당 없음' ? '임신·수유 해당 없음' : a.q14);
-    if (a.q15) safety.push(a.q15 === '없다' ? '변비 없음' : (a.q15 === '가끔 있다' ? '변비 가끔 있음' : '변비 자주 있음'));
-
-    var textParts = [];
-    if (routine.length) textParts.push(routine.join(' · ') + '.');
-    if (safety.length) textParts.push(safety.join(' · ') + '.');
-    var concernBits = [];
-    if (Array.isArray(a.q10) && a.q10.length) concernBits.push('어려웠던 점 · ' + a.q10.join(', '));
-    if (Array.isArray(a.q16) && a.q16.length) concernBits.push('요즘 고민 · ' + a.q16.join(', '));
-    if (concernBits.length) textParts.push(concernBits.join(' / ') + '.');
-    var text = textParts.join(' ');
-    if (!text) text = '남은 문항을 답하면 상담 때 더 맞춰서 안내드릴 수 있어요.';
-
-    /* 먼저 챙겨볼 포인트 (안전 항목 → 생활 습관 순) */
-    var safetyNotes = [];
-    if (a.q14 === '임신 중' || a.q14 === '수유 중') safetyNotes.push(a.q14);
-    if (Array.isArray(a.q11) && a.q11.length && a.q11.indexOf('없다') < 0) safetyNotes.push('진단 질환 ' + a.q11.join(', '));
-    if (a.q12 === '있다') safetyNotes.push('복용 중인 약 있음');
-    if (Array.isArray(a.q13) && a.q13.length && a.q13.indexOf('없다') < 0) safetyNotes.push('알레르기 ' + a.q13.join(', '));
-
-    var focusLabel = '먼저 챙겨볼 포인트';
-    var focusText = '';
-    if (safetyNotes.length) {
-      focusLabel = '상담 때 꼭 확인';
-      focusText = safetyNotes.join(' / ');
-    } else {
-      var tips = [];
-      if (a.q6 === '야식이 많다') tips.push('야식 줄이기');
-      if (a.q6 === '하루 1끼 또는 불규칙하다') tips.push('식사 시간 맞추기');
-      if (a.q7 === '5시간 이하') tips.push('잠자는 시간 30분 늘리기');
-      if (a.q7 === '불규칙하다') tips.push('잠자는 시간 맞추기');
-      if (a.q8 === '거의 하지 않는다') tips.push('점심 먹고 10분 걷기');
-      if (a.q15 === '자주 있다') tips.push('물과 채소로 장 활동 챙기기');
-      if (Array.isArray(a.q10)) {
-        if (a.q10.indexOf('혼자 하다 포기') >= 0) tips.push('같이 매일 체크하기');
-        if (a.q10.indexOf('요요') >= 0) tips.push('요요 없이 지키는 루틴 만들기');
-      }
-      if (Array.isArray(a.q16) && a.q16.indexOf('붓기') >= 0) tips.push('물 자주 마시기');
-      if (!tips.length) {
-        if (a.q6 === '하루 3끼 규칙적으로 먹는다' || a.q7 === '6~7시간' || a.q7 === '8시간 이상' || a.q8 === '주 3회 이상' || a.q8 === '매일 운동한다') {
-          tips.push('지금 좋은 습관 그대로 이어가기');
-        }
-      }
-      focusText = tips.slice(0, 2).join(' · ');
-    }
-    var focus = focusText ? (focusLabel + ' · ' + focusText) : '';
-
-    /* 신청서·시트에 담는 한 줄 요약 */
-    var summaryParts = [title];
-    if (routine.length) summaryParts.push(routine.join(' · '));
-    if (safety.length) summaryParts.push(safety.join(' · '));
-    if (Array.isArray(a.q16) && a.q16.length && !skipConcernInSummary) summaryParts.push('고민 ' + a.q16.join(', '));
-    if (focusText && !safetyNotes.length) summaryParts.push(focusLabel + ': ' + focusText);
+    /* 신청서·시트·카카오 복사용 '체크 결과 한마디' */
+    var summaryParts = [];
+    if (bodyText) summaryParts.push(bodyText);
+    if (rhythmNotes.length) summaryParts.push(rhythmNotes.join(' '));
+    if (recoveryNotes.length) summaryParts.push(recoveryNotes.join(' '));
+    if (safetySummary) summaryParts.push(safetySummary);
+    if (!summaryParts.length) summaryParts.push('답한 문항 ' + count + '개로는 소견이 아직 짧아요. 체격·식사·수면·활동 문항을 함께 답하면 더 구체적으로 안내드릴게요.');
     var summary = summaryParts.join(' / ');
 
     var level = count >= QUESTIONS.length ? 3 : (count >= 8 ? 2 : 1);
     var badge = count >= QUESTIONS.length ? '문진 완료' : (count >= 8 ? '거의 다 왔어요' : '답하는 중');
 
-    return { level: level, badge: badge, title: title, text: text, focus: focus, summary: summary };
+    return {
+      level: level,
+      badge: badge,
+      title: headline,
+      sub: sub,
+      insights: insights,
+      text: insights.map(function (it) { return it.text; }).join(' '),
+      focus: safetyFocus,
+      focusAlert: safetyFlagged,
+      summary: summary
+    };
   }
 
   function applicationCheckResult(a) {
@@ -1812,6 +1922,7 @@ h1 {
   var diagCard = document.getElementById('diagCard');
   var diagBadge = document.getElementById('diagBadge');
   var diagTitle = document.getElementById('diagTitle');
+  var diagSub = document.getElementById('diagSub');
   var diagText = document.getElementById('diagText');
   var diagFocus = document.getElementById('diagFocus');
   var diagTags = document.getElementById('diagTags');
@@ -2062,10 +2173,34 @@ h1 {
     }
     if (diagBadge) diagBadge.textContent = res.badge;
     if (diagTitle) diagTitle.textContent = res.title;
-    if (diagText) diagText.textContent = res.text;
+    if (diagSub) {
+      diagSub.textContent = res.sub || '';
+      diagSub.hidden = !res.sub;
+    }
+    if (diagText) {
+      diagText.innerHTML = '';
+      if (res.insights && res.insights.length) {
+        res.insights.forEach(function (it) {
+          var item = document.createElement('div');
+          item.className = 'diag-insight';
+          var lab = document.createElement('span');
+          lab.className = 'diag-insight-label';
+          lab.textContent = it.label;
+          var txt = document.createElement('span');
+          txt.className = 'diag-insight-text';
+          txt.textContent = it.text;
+          item.appendChild(lab);
+          item.appendChild(txt);
+          diagText.appendChild(item);
+        });
+      } else {
+        diagText.textContent = res.text || '';
+      }
+    }
     if (diagFocus) {
-      diagFocus.textContent = res.focus;
+      diagFocus.textContent = res.focus || '';
       diagFocus.hidden = !res.focus;
+      diagFocus.classList.toggle('is-alert', !!res.focusAlert);
     }
     if (diagTags) {
       diagTags.innerHTML = '';
