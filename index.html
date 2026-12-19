@@ -1625,7 +1625,34 @@ h1 {
     sendError.hidden = false;
   }
 
-  function submitApplication(app) {
+  /* ---------- Google Forms(구글 시트) 자동 저장 ---------- */
+  var GOOGLE_FORM_ENDPOINT = 'https://docs.google.com/forms/d/e/1FAIpQLSc0_-rjqqp8dMG8-9mf1KqqxyqOVU-hwFawjdPcVFiQTsn0Ng/formResponse';
+  /* 구글 폼 질문별 entry ID (FB_PUBLIC_LOAD_DATA_에서 추출: 이름 · 연락처 · 프로그램 · 원하는 방향 · 체크한 항목 · 체크 결과 한마디 · 컨디션) */
+  var GOOGLE_FORM_ENTRY = {
+    name: 'entry.668810057',
+    contact: 'entry.659263504',
+    program: 'entry.1328535673',
+    goal: 'entry.2108020749',
+    checks: 'entry.475329906',
+    checkResult: 'entry.1312554380',
+    condition: 'entry.2029948400'
+  };
+
+  function buildGoogleFormBody(app) {
+    var a = app || {};
+    var checks = Array.isArray(a.checks) ? a.checks : [];
+    var params = new URLSearchParams();
+    params.append(GOOGLE_FORM_ENTRY.name, a.name || '');
+    params.append(GOOGLE_FORM_ENTRY.contact, a.contact || '');
+    params.append(GOOGLE_FORM_ENTRY.program, a.programLabel || (a.program && programLabel(a.program)) || '아직 안 고르셨어요');
+    params.append(GOOGLE_FORM_ENTRY.goal, a.goalLabel || (a.goal && GOALS[a.goal]) || '아직 안 고르셨어요');
+    params.append(GOOGLE_FORM_ENTRY.checks, checks.length ? checks.length + '개 · ' + checks.join(', ') : '체크한 항목 없어요');
+    params.append(GOOGLE_FORM_ENTRY.checkResult, applicationCheckResult(a));
+    params.append(GOOGLE_FORM_ENTRY.condition, a.satisfaction ? a.satisfaction + ' / 10점' : '아직 안 고르셨어요');
+    return params;
+  }
+
+  function submitWeb3Forms(app) {
     var payload = buildApplicationPayload(app);
     var controller = null;
     var timer = null;
@@ -1648,6 +1675,51 @@ h1 {
     }, function (err) {
       if (timer) clearTimeout(timer);
       return { ok: false, success: false, data: {}, error: err };
+    });
+  }
+
+  /* mode: 'no-cors'라 응답 내용은 읽을 수 없고, 요청이 끊기지 않고 끝나면 저장 완료로 본다 */
+  function submitGoogleForm(app) {
+    var params = buildGoogleFormBody(app);
+    var controller = null;
+    var timer = null;
+    var opts = {
+      method: 'POST',
+      mode: 'no-cors',
+      body: params
+    };
+    if (typeof AbortController !== 'undefined') {
+      controller = new AbortController();
+      opts.signal = controller.signal;
+      timer = setTimeout(function () { try { controller.abort(); } catch (e) {} }, 15000);
+    }
+    return fetch(GOOGLE_FORM_ENDPOINT, opts).then(function () {
+      if (timer) clearTimeout(timer);
+      return { ok: true, sent: true };
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      return { ok: false, sent: false, error: err };
+    });
+  }
+
+  /* Web3Forms 메일 알림과 Google Forms(시트) 저장을 동시에 보내고, 둘 다 실패했을 때만 실패로 처리한다 */
+  function submitApplication(app) {
+    return Promise.allSettled([submitWeb3Forms(app), submitGoogleForm(app)]).then(function (results) {
+      var web3 = results[0] && results[0].status === 'fulfilled' ? results[0].value : null;
+      var google = results[1] && results[1].status === 'fulfilled' ? results[1].value : null;
+      var web3Ok = !!(web3 && web3.ok);
+      var googleOk = !!(google && google.ok);
+      if (!web3Ok && !googleOk) {
+        try { console.warn('[상담 신청] 전송 실패', results); } catch (e) {}
+      }
+      return {
+        ok: web3Ok || googleOk,
+        success: web3Ok || googleOk,
+        web3Ok: web3Ok,
+        googleOk: googleOk,
+        web3: web3,
+        google: google
+      };
     });
   }
 
